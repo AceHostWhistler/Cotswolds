@@ -137,76 +137,19 @@ export default function Media() {
       <div className="video-grid">
         {/* Film Release Video */}
         <div className="video-card">
-          <div className="video-container">
-            <button 
-              onClick={() => {
-                const iframe = document.createElement('iframe');
-                iframe.src = "https://player.vimeo.com/video/1027464900?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&autoplay=1";
-                iframe.allow = "autoplay; fullscreen; picture-in-picture";
-                iframe.style.position = "absolute";
-                iframe.style.top = "0";
-                iframe.style.left = "0";
-                iframe.style.width = "100%";
-                iframe.style.height = "100%";
-                iframe.style.border = "none";
-                
-                const modal = document.createElement('div');
-                modal.style.position = "fixed";
-                modal.style.top = "0";
-                modal.style.left = "0";
-                modal.style.width = "100%";
-                modal.style.height = "100%";
-                modal.style.backgroundColor = "rgba(0,0,0,0.9)";
-                modal.style.zIndex = "9999";
-                modal.style.display = "flex";
-                modal.style.alignItems = "center";
-                modal.style.justifyContent = "center";
-                
-                const container = document.createElement('div');
-                container.style.width = "90%";
-                container.style.maxWidth = "800px";
-                container.style.aspectRatio = "16/9";
-                container.style.position = "relative";
-                
-                const closeBtn = document.createElement('button');
-                closeBtn.innerHTML = "×";
-                closeBtn.style.position = "absolute";
-                closeBtn.style.top = "-40px";
-                closeBtn.style.right = "0";
-                closeBtn.style.fontSize = "30px";
-                closeBtn.style.color = "white";
-                closeBtn.style.background = "none";
-                closeBtn.style.border = "none";
-                closeBtn.style.cursor = "pointer";
-                closeBtn.onclick = () => {
-                  document.body.removeChild(modal);
-                  document.body.style.overflow = "auto";
-                };
-                
-                container.appendChild(iframe);
-                container.appendChild(closeBtn);
-                modal.appendChild(container);
-                
-                document.body.appendChild(modal);
-                document.body.style.overflow = "hidden";
-              }}
-              className="video-link"
-            >
-              <ResponsivePhoto
-                src="/photos/originals/homepage/DSC03066-Enhanced-NR.jpg"
-                alt="Film Release Video Thumbnail"
-                className="video-thumbnail"
-                imgClassName="video-thumbnail"
-                layout="content"
-              />
-              <div className="video-play-overlay">
-                <div className="video-play-button">
-                  <svg viewBox="0 0 24 24" fill="currentColor" className="play-icon">
-                    <path d="M8 5v14l11-7z"/>
-                  </svg>
-                </div>
-              </div>
-            </button>
+          <div className="rounded-md overflow-hidden border border-brand-gold">
+            <div style={{ padding: "56.25% 0 0 0", position: "relative" }}>
+              <iframe
+                src="https://player.vimeo.com/video/1027464900?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                frameBorder="0"
+                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+                allowFullScreen
+                loading="lazy"
+                style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+                title="Film premiere and DCP screening at Reel Room Vancouver"
+                className="vimeo-player"
+              ></iframe>
+            </div>
           </div>
           <div className="video-info">
             <h3 className="video-title">Film premieres &amp; DCP screenings</h3>
@@ -218,76 +161,19 @@ export default function Media() {
         
         {/* Reference playback video */}
         <div className="video-card">
-          <div className="video-container">
-            <button 
-              onClick={() => {
-                const iframe = document.createElement('iframe');
-                iframe.src = "https://player.vimeo.com/video/1082926490?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&autoplay=1";
-                iframe.allow = "autoplay; fullscreen; picture-in-picture";
-                iframe.style.position = "absolute";
-                iframe.style.top = "0";
-                iframe.style.left = "0";
-                iframe.style.width = "100%";
-                iframe.style.height = "100%";
-                iframe.style.border = "none";
-                
-                const modal = document.createElement('div');
-                modal.style.position = "fixed";
-                modal.style.top = "0";
-                modal.style.left = "0";
-                modal.style.width = "100%";
-                modal.style.height = "100%";
-                modal.style.backgroundColor = "rgba(0,0,0,0.9)";
-                modal.style.zIndex = "9999";
-                modal.style.display = "flex";
-                modal.style.alignItems = "center";
-                modal.style.justifyContent = "center";
-                
-                const container = document.createElement('div');
-                container.style.width = "90%";
-                container.style.maxWidth = "800px";
-                container.style.aspectRatio = "16/9";
-                container.style.position = "relative";
-                
-                const closeBtn = document.createElement('button');
-                closeBtn.innerHTML = "×";
-                closeBtn.style.position = "absolute";
-                closeBtn.style.top = "-40px";
-                closeBtn.style.right = "0";
-                closeBtn.style.fontSize = "30px";
-                closeBtn.style.color = "white";
-                closeBtn.style.background = "none";
-                closeBtn.style.border = "none";
-                closeBtn.style.cursor = "pointer";
-                closeBtn.onclick = () => {
-                  document.body.removeChild(modal);
-                  document.body.style.overflow = "auto";
-                };
-                
-                container.appendChild(iframe);
-                container.appendChild(closeBtn);
-                modal.appendChild(container);
-                
-                document.body.appendChild(modal);
-                document.body.style.overflow = "hidden";
-              }}
-              className="video-link"
-            >
-              <ResponsivePhoto
-                src="/photos/originals/homepage/DSC03110-Enhanced-NR.jpg"
-                alt="Reference playback video thumbnail"
-                className="video-thumbnail"
-                imgClassName="video-thumbnail"
-                layout="content"
-              />
-              <div className="video-play-overlay">
-                <div className="video-play-button">
-                  <svg viewBox="0 0 24 24" fill="currentColor" className="play-icon">
-                    <path d="M8 5v14l11-7z"/>
-                  </svg>
-                </div>
-              </div>
-            </button>
+          <div className="rounded-md overflow-hidden border border-brand-gold">
+            <div style={{ padding: "56.25% 0 0 0", position: "relative" }}>
+              <iframe
+                src="https://player.vimeo.com/video/1082926490?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                frameBorder="0"
+                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+                allowFullScreen
+                loading="lazy"
+                style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+                title="Reel Room studio rental: reference playback and client reviews"
+                className="vimeo-player"
+              ></iframe>
+            </div>
           </div>
           <div className="video-info">
             <h3 className="video-title">Production studio use: reference playback</h3>
