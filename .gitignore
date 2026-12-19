@@ -57,3 +57,6 @@ temp-env-config.txt
 *.mp4
 !public/videos/*-compressed.mp4
 !public/videos/hero-video-mobile.mp4
+
+# Secrets never go in git (this repository is public)
+.env

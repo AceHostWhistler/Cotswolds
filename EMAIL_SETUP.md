@@ -16,7 +16,7 @@ The `.env.local` file contains:
 ```
 NEXT_PUBLIC_SITE_URL=https://reelroom.ca
 SMTP_USER=benkirsh1@gmail.com
-SMTP_PASSWORD=jreg ytvb dmcs kpej
+SMTP_PASSWORD=<Gmail app password: set in .env.local and Vercel, never commit it>
 ```
 
 ## Gmail App Password

@@ -96,8 +96,8 @@ export default async function handler(
     
     // Setup email data
     const mailOptions = {
-      from: '"Reel Room Website" <benkirsh1@gmail.com>',
-      to: 'benkirsh1@gmail.com', // Send to Gmail account
+      from: `"Reel Room Website" <${process.env.SMTP_USER}>`,
+      to: process.env.CONTACT_FORM_TO || process.env.SMTP_USER,
       subject: `New Booking Request from ${fullName}`,
       html: emailContent,
       replyTo: email,
@@ -113,8 +113,8 @@ export default async function handler(
         port: 465,
         secure: true,
         auth: {
-          user: 'benkirsh1@gmail.com',
-          pass: 'jreg ytvb dmcs kpej',
+          user: process.env.SMTP_USER,
+          pass: process.env.SMTP_PASSWORD,
         },
         logger: true,
         debug: true
@@ -142,8 +142,8 @@ export default async function handler(
         const transporter2 = nodemailer.createTransport({
           service: 'gmail',
           auth: {
-            user: 'benkirsh1@gmail.com',
-            pass: 'jreg ytvb dmcs kpej',
+            user: process.env.SMTP_USER,
+            pass: process.env.SMTP_PASSWORD,
           }
         });
         
@@ -166,8 +166,8 @@ export default async function handler(
             port: 587,
             secure: false,
             auth: {
-              user: 'benkirsh1@gmail.com',
-              pass: 'jreg ytvb dmcs kpej',
+              user: process.env.SMTP_USER,
+              pass: process.env.SMTP_PASSWORD,
             },
             tls: {
               rejectUnauthorized: false

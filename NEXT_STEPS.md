@@ -24,7 +24,7 @@ When deploying to production:
 1. **Add these environment variables to your Vercel project**:
    - `NEXT_PUBLIC_SITE_URL=https://reelroom.ca`
    - `SMTP_USER=benkirsh1@gmail.com`
-   - `SMTP_PASSWORD=jreg ytvb dmcs kpej`
+   - `SMTP_PASSWORD=<Gmail app password: set in .env.local and Vercel, never commit it>`
 
 2. **Deploy your application**
 
