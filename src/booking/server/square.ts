@@ -82,13 +82,15 @@ export type Guest = {
 };
 
 /** Order for a booking. Metadata holds what is needed to block time and contact the guest. */
-export async function createOrder(q: Quote, guest: Guest, extras: { setup: boolean; dcp: boolean; photoBooth: number; extraHours: number }) {
+export async function createOrder(q: Quote, guest: Guest, extras: { setup: boolean; dcp: boolean; photoBooth: number; extraHours: number; minSpend: number }) {
   const addons = [
     extras.extraHours ? `+${extras.extraHours}h` : '',
     extras.setup ? 'setup' : '',
     extras.dcp ? 'DCP' : '',
     extras.photoBooth ? `photo booth ${extras.photoBooth}h` : '',
+    extras.minSpend ? `min bar spend $${extras.minSpend}` : '',
   ].filter(Boolean);
+  const discounts = q.lines.filter((l) => l.amount < 0);
   const { order } = await square<{ order: SquareOrder }>('POST', '/v2/orders', {
     idempotency_key: randomUUID(),
     order: {
@@ -113,6 +115,17 @@ export async function createOrder(q: Quote, guest: Guest, extras: { setup: boole
           quantity: '1',
           base_price_money: { amount: cents(l.amount), currency: CURRENCY },
         })),
+      ...(discounts.length
+        ? {
+            discounts: discounts.map((l) => ({
+              uid: l.key,
+              name: l.label.slice(0, 255),
+              type: 'FIXED_AMOUNT',
+              amount_money: { amount: cents(-l.amount), currency: CURRENCY },
+              scope: 'ORDER',
+            })),
+          }
+        : {}),
       taxes: [{ uid: 'gst', name: 'GST', percentage: String(GST_PERCENT), scope: 'ORDER', type: 'ADDITIVE' }],
     },
   });

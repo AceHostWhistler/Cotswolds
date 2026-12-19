@@ -30,7 +30,7 @@ const Body = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   time: z.string().regex(/^\d{2}:\d{2}$/),
   extras: z
-    .object({ extraHours: z.number().optional(), setup: z.boolean().optional(), dcp: z.boolean().optional(), photoBooth: z.number().int().optional() })
+    .object({ extraHours: z.number().optional(), setup: z.boolean().optional(), dcp: z.boolean().optional(), photoBooth: z.number().int().optional(), minSpend: z.number().int().optional() })
     .optional(),
   expectedTotal: z.number(),
   sourceId: z.string().min(1).max(500),

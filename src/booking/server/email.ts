@@ -28,7 +28,7 @@ function invite(q: Quote, guest: Guest, orderId: string, organizer: string, atte
     `Phone: ${guest.phone}`,
     `Event: ${guest.eventType}, ${guest.headcount} guests`,
     `Rental: ${formatMoment(q.start)} – ${formatClock(q.end)}`,
-    ...q.lines.map((l) => `${l.label}: ${money(l.amount)}`),
+    ...q.lines.map((l) => `${l.label}: ${l.note && !l.amount ? l.note : money(l.amount)}`),
     `GST: ${money(q.gst)}`,
     `Paid: ${money(q.total)}`,
     guest.notes ? `Notes: ${guest.notes}` : '',
@@ -59,7 +59,7 @@ function invite(q: Quote, guest: Guest, orderId: string, organizer: string, atte
 
 function summaryHtml(q: Quote, guest: Guest) {
   const rows = q.lines
-    .map((l) => `<tr><td style="padding:4px 12px 4px 0">${esc(l.label)}</td><td align="right">${money(l.amount)}</td></tr>`)
+    .map((l) => `<tr><td style="padding:4px 12px 4px 0">${esc(l.label)}</td><td align="right">${l.note && !l.amount ? esc(l.note) : money(l.amount)}</td></tr>`)
     .join('');
   return `
     <p><strong>${esc(formatMoment(q.start))}</strong> to ${esc(formatClock(q.end))} (${q.hours} hours)${

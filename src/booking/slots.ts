@@ -5,6 +5,7 @@ import {
   GST_PERCENT,
   MAX_MONTHS_AHEAD,
   MIN_NOTICE_HOURS,
+  MIN_SPEND_TIERS,
   Period,
   START_STEP_MINUTES,
   START_WINDOWS,
@@ -18,14 +19,17 @@ export type Extras = {
   dcp: boolean;
   /** Photo booth hours: 0 (none) or one of ADDONS.photoBoothOptions. */
   photoBooth: number;
+  /** Minimum bar spend committed to: 0 (none) or one of MIN_SPEND_TIERS. */
+  minSpend: number;
 };
 
-export const NO_EXTRAS: Extras = { extraHours: 0, setup: false, dcp: false, photoBooth: 0 };
+export const NO_EXTRAS: Extras = { extraHours: 0, setup: false, dcp: false, photoBooth: 0, minSpend: 0 };
 
 /** A time range in milliseconds since the epoch, end exclusive. */
 export type Interval = { start: number; end: number };
 
-export type QuoteLine = { key: string; label: string; amount: number };
+/** amount is negative for discounts. note replaces the price when amount is 0. */
+export type QuoteLine = { key: string; label: string; amount: number; note?: string };
 
 export type Quote = {
   date: string;
@@ -66,6 +70,14 @@ export function photoBoothOption(hours: number) {
   return ADDONS.photoBoothOptions.find((o) => o.hours === hours);
 }
 
+export function minSpendTier(spend: number) {
+  return MIN_SPEND_TIERS.find((t) => t.spend === spend);
+}
+
+export function champagneText(bottles: number) {
+  return `${bottles === 1 ? 'a' : bottles} complimentary 1.5L bottle${bottles === 1 ? '' : 's'} of champagne`;
+}
+
 export function normalizeExtras(raw: Partial<Extras> | undefined): Extras {
   const n = Math.floor(Number(raw?.extraHours ?? 0));
   return {
@@ -73,6 +85,7 @@ export function normalizeExtras(raw: Partial<Extras> | undefined): Extras {
     setup: !!raw?.setup,
     dcp: !!raw?.dcp,
     photoBooth: photoBoothOption(Number(raw?.photoBooth))?.hours ?? 0,
+    minSpend: minSpendTier(Number(raw?.minSpend))?.spend ?? 0,
   };
 }
 
@@ -101,12 +114,29 @@ export function quote(date: string, time: string, extrasIn: Partial<Extras>): Qu
       amount: extras.extraHours * ADDONS.extraHourRate,
     });
   }
+  const tier = minSpendTier(extras.minSpend);
+  if (tier) {
+    const venueFee = rate.amount + extras.extraHours * ADDONS.extraHourRate;
+    lines.push({
+      key: 'minSpendDiscount',
+      label: `Venue fee discount · ${tier.discountPercent}% (minimum bar spend)`,
+      amount: -round2((venueFee * tier.discountPercent) / 100),
+    });
+  }
   if (extras.dcp) {
     lines.push({ key: 'dcp', label: `DCP · ${hours} hours × $${ADDONS.dcpHourlyRate}`, amount: hours * ADDONS.dcpHourlyRate });
   }
   const booth = photoBoothOption(extras.photoBooth);
   if (booth) {
     lines.push({ key: 'photoBooth', label: `Photo booth · ${booth.hours} hours (photos included)`, amount: booth.price });
+  }
+  if (tier) {
+    lines.push({
+      key: 'minSpend',
+      label: `Minimum bar spend $${tier.spend.toLocaleString('en-CA')} · includes ${champagneText(tier.champagne)}`,
+      amount: 0,
+      note: 'At event',
+    });
   }
   if (extras.setup) {
     lines.push({ key: 'setup', label: `${ADDONS.setupMinutes}-minute setup before start`, amount: 0 });

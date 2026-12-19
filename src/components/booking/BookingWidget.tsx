@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ChevronLeft, ChevronRight, Check, Clock, Film, Camera, Timer, Loader2, CalendarCheck } from 'lucide-react';
-import { ADDONS, BLOCK_HOURS, CONTACT_EMAIL, GST_PERCENT, Period, RATES, START_WINDOWS } from '@/booking/config';
-import { Extras, Interval, NO_EXTRAS, money, quote, slotState, startTimes, dayTypeOf, datesBetween } from '@/booking/slots';
+import { ChevronLeft, ChevronRight, Check, Clock, Film, Camera, Timer, Loader2, CalendarCheck, Wine } from 'lucide-react';
+import { ADDONS, BLOCK_HOURS, CONTACT_EMAIL, GST_PERCENT, MIN_SPEND_TIERS, Period, RATES, START_WINDOWS } from '@/booking/config';
+import { Extras, Interval, NO_EXTRAS, champagneText, money, quote, slotState, startTimes, dayTypeOf, datesBetween } from '@/booking/slots';
 import { addDays, formatClock, formatDateLong, formatMoment, formatTimeLabel, weekdayOf } from '@/booking/time';
 import { rateFor } from '@/booking/pricing';
 import { squareKeysPresent, useSquareCard } from './useSquareCard';
@@ -376,6 +376,37 @@ export default function BookingWidget() {
                     ))}
                   </div>
                 </div>
+                <div className={`rr-addon rr-addon--wide${extras.minSpend ? ' is-on' : ''}`}>
+                  <Wine size={20} className="rr-addon__icon" />
+                  <div className="rr-addon__text">
+                    <div className="rr-addon__name">Optional minimum bar spend</div>
+                    <div className="rr-addon__desc">
+                      Commit to a minimum bar spend (billed at your event) and save on the venue fee.
+                    </div>
+                    <ul className="rr-tiers">
+                      {MIN_SPEND_TIERS.map((t) => (
+                        <li key={t.spend}>
+                          <strong>{money(t.spend).replace('.00', '')}+</strong> · {t.discountPercent}% off the venue fee
+                          + {champagneText(t.champagne)}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="rr-choice" role="radiogroup" aria-label="Minimum bar spend">
+                    {[0, ...MIN_SPEND_TIERS.map((t) => t.spend)].map((s) => (
+                      <button
+                        key={s}
+                        type="button"
+                        role="radio"
+                        aria-checked={extras.minSpend === s}
+                        className={extras.minSpend === s ? 'is-selected' : ''}
+                        onClick={() => setExtras((x) => ({ ...x, minSpend: s }))}
+                      >
+                        {s ? `$${s.toLocaleString('en-CA')}` : 'No minimum'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
             </>
           ) : (
@@ -471,7 +502,7 @@ export default function BookingWidget() {
                   {q.lines.map((l) => (
                     <li key={l.key}>
                       <span>{l.label}</span>
-                      <span>{l.amount ? money(l.amount) : 'Free'}</span>
+                      <span className={l.amount < 0 ? 'is-discount' : undefined}>{l.amount ? money(l.amount) : l.note || 'Free'}</span>
                     </li>
                   ))}
                   <li className="is-sub">

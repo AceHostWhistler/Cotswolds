@@ -47,4 +47,15 @@ export const ADDONS = {
   ],
 };
 
+/**
+ * Optional minimum bar spend. The guest commits to spending at least this much at the bar
+ * (billed at the event, not online) and gets a discount on the venue fee (the rental block
+ * plus extra hours) and champagne at the event.
+ */
+export const MIN_SPEND_TIERS = [
+  { spend: 3500, discountPercent: 10, champagne: 1 },
+  { spend: 5000, discountPercent: 15, champagne: 1 },
+  { spend: 7500, discountPercent: 20, champagne: 2 },
+];
+
 export const CONTACT_EMAIL = 'info@reelroom.ca';
