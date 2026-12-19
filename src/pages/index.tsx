@@ -10,7 +10,7 @@ import LazyVimeoPlayer from '@/components/LazyVimeoPlayer';
 import ResponsivePhoto from '@/components/ResponsivePhoto';
 import { optimizedPhotoSrc } from '@/utils/responsivePhotos';
 import { scrollToTop } from '@/utils/scrollUtils';
-import CalendlyPopupLink from '@/components/CalendlyPopupLink';
+import BookNowLink from '@/components/BookNowLink';
 
 const HERO_VIDEO_DESKTOP = '/videos/hero-video-compressed.mp4';
 const HERO_VIDEO_MOBILE = '/videos/hero-video-mobile.mp4';
@@ -75,8 +75,8 @@ export default function Home() {
       offers: [
         {
           name: '4-hour studio rental',
-          description: 'Base private screen room rental block with on-site coordinator and cleaning.',
-          price: '2300',
+          description: 'Private screen room rental block with on-site manager and cleaning (weekday morning rate; from $2,000).',
+          price: '2000',
         },
       ],
     }),
@@ -847,7 +847,7 @@ export default function Home() {
             <div className="fun-divider" aria-hidden="true"><span className="fun-divider__gem" /></div>
             <div className="mt-8">
               {!isIOS ? (
-                <CalendlyPopupLink 
+                <BookNowLink 
                   text="Request a Booking"
                   className="inline-block px-8 py-4 bg-brand-gold text-black rounded-md text-lg font-medium hover:bg-brand-cream transition-colors"
                 />

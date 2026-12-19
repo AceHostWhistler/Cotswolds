@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { scrollToTop } from '@/utils/scrollUtils';
-import CalendlyPopupLink from './CalendlyPopupLink';
+import BookNowLink from './BookNowLink';
 import MobileBookBar from './MobileBookBar';
 
 export default function ReelRoomNavigation() {

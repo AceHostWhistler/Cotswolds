@@ -125,7 +125,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'paragraph',
         content:
-          'Studio rentals run in four-hour blocks from $2,300, with additional hours available. Email info@reelroom.ca with your dates, headcount, and DCP specs—or book directly online if you are ready to hold time. We reply within one to two business days with availability and next steps.',
+          'Studio rentals run in four-hour blocks from $2,000 plus GST, with additional hours available. Book online to see live availability and confirm instantly, or email info@reelroom.ca with your dates, headcount, and DCP specs.',
       },
       {
         type: 'paragraph',
@@ -215,9 +215,9 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'list',
         items: [
-          'Optional DCP audio-visual enhancements ($100/hour) for specialized lighting, sound, and projection add-ons',
+          'Optional DCP for your full booking ($50/hour) and a photo booth with photos included ($1,000)',
           'Capacity from intimate five-person reviews to 120+ guest premieres',
-          'Four-hour base rental from $2,300; additional hours at $400/hour',
+          'Four-hour rental from $2,000 (weekday morning) to $2,850 (weekend evening), manager and cleaning included; additional hours at $400/hour',
           'Email info@reelroom.ca for specs, or use our online booking flow to request dates',
         ],
       },
