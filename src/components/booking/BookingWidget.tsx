@@ -438,7 +438,7 @@ export default function BookingWidget() {
                     <Loader2 size={16} className="animate-spin" /> Processing…
                   </>
                 ) : (
-                  `Pay ${q ? money(q.total) : ''} and book`
+                  `Pay now & confirm your reservation${q ? ` · ${money(q.total)}` : ''}`
                 )}
               </button>
               {!guestValid && <p className="text-xs text-white/50 mt-2 text-center">Fill in your name, email, phone, event type and headcount to continue.</p>}
@@ -487,7 +487,7 @@ export default function BookingWidget() {
                       document.getElementById('book')?.scrollIntoView({ behavior: 'smooth' });
                     }}
                   >
-                    Continue
+                    Continue to details &amp; payment
                   </button>
                 )}
               </>
