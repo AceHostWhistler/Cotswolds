@@ -28,7 +28,7 @@ function invite(q: Quote, guest: Guest, orderId: string, organizer: string, atte
     `Email: ${guest.email}`,
     `Phone: ${guest.phone}`,
     `Booking type: ${guest.eventType}, ${guest.headcount} people`,
-    `Rental: ${formatMoment(q.start)} – ${formatClock(q.end)}`,
+    `Rental: ${formatMoment(q.start)} - ${formatClock(q.end)}`,
     ...q.lines.map((l) => `${l.label}: ${l.note && !l.amount ? l.note : money(l.amount)}`),
     `GST: ${money(q.gst)}`,
     `Paid: ${money(q.total)}`,
@@ -47,7 +47,7 @@ function invite(q: Quote, guest: Guest, orderId: string, organizer: string, atte
     `DTSTAMP:${icsDate(new Date())}`,
     `DTSTART:${icsDate(q.blockStart)}`,
     `DTEND:${icsDate(q.blockEnd)}`,
-    `SUMMARY:${icsText(`Booking (website, paid) – ${guest.name}`)}`,
+    `SUMMARY:${icsText(`Booking (website, paid) - ${guest.name}`)}`,
     `DESCRIPTION:${icsText(description)}`,
     `ORGANIZER;CN=Reel Room website:mailto:${organizer}`,
     `ATTENDEE;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION;RSVP=TRUE:mailto:${attendee}`,
@@ -87,7 +87,7 @@ export async function sendBookingEmails(q: Quote, extras: Extras, guest: Guest, 
       from: `"Reel Room website" <${from}>`,
       to: notify,
       replyTo: guest.email,
-      subject: `New paid booking: ${formatMoment(q.start)} – ${guest.name}`,
+      subject: `New paid booking: ${formatMoment(q.start)} - ${guest.name}`,
       html: `<h2>New website booking (paid)</h2>
         ${summaryHtml(q, guest)}
         <p>${esc(guest.name)}${guest.company ? ` · ${esc(guest.company)}` : ''}<br/>
@@ -101,7 +101,7 @@ export async function sendBookingEmails(q: Quote, extras: Extras, guest: Guest, 
       from: `"The Reel Room" <${from}>`,
       to: guest.email,
       replyTo: CONTACT_EMAIL,
-      subject: `Your Reel Room booking is confirmed – ${formatMoment(q.start)}`,
+      subject: `Your Reel Room booking is confirmed - ${formatMoment(q.start)}`,
       html: `<p>Hi ${esc(guest.name.split(' ')[0])},</p>
         <p>Thanks for booking the Reel Room. Your time is reserved and payment has been received.</p>
         ${summaryHtml(q, guest)}

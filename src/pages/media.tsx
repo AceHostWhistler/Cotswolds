@@ -44,7 +44,7 @@ export default function Media() {
     setOpenFaqIndex(0);
   }, [activeFaqSection]);
   
-  // Curated gallery — studio and detail photos interleaved (see galleryImages.ts)
+  // Curated gallery - studio and detail photos interleaved (see galleryImages.ts)
   
   // Calculate current images to display
   const indexOfLastImage = currentPage * imagesPerPage;
@@ -63,7 +63,7 @@ export default function Media() {
         <span className="section-eyebrow">Step inside</span>
         <h2 className="text-3xl font-light heading-font mb-4">Explore Our Space</h2>
         <p className="section-tagline mb-4">
-          Gold accents, velvet seating, cinema-scale picture—the kind of room that makes your content look even better.
+          Gold accents, velvet seating, cinema-scale picture, the kind of room that makes your content look even better.
         </p>
         <p className="text-sm text-gray-500 mt-2">
           Showing {indexOfFirstImage + 1}-{Math.min(indexOfLastImage, galleryImages.length)} of {galleryImages.length} images
@@ -292,7 +292,7 @@ export default function Media() {
           <div className="video-info">
             <h3 className="video-title">Production studio use: reference playback</h3>
             <p className="video-description">
-              Rent the screen room for client reviews and finishing playbacks—AV-first, with hospitality scoped to your rental block.
+              Rent the screen room for client reviews and finishing playbacks, AV-first, with hospitality scoped to your rental block.
             </p>
           </div>
         </div>
@@ -304,7 +304,7 @@ export default function Media() {
     general: [
       {
         question: "What does \"private-use studio\" mean at The Reel Room?",
-        answer: "The Reel Room is offered as a private-use screening and production studio and is not open to the public. Bookings are for professional and technical work—screenings, reviews, shoots, and corporate content playback—under a rental agreement, with access and run-of-show controlled by the production and facility staff."
+        answer: "The Reel Room is offered as a private-use screening and production studio and is not open to the public. Bookings are for professional and technical work - screenings, reviews, shoots, and corporate content playback - under a rental agreement, with access and run-of-show controlled by the production and facility staff."
       },
       {
         question: "Where is The Reel Room located?",
@@ -312,7 +312,7 @@ export default function Media() {
       },
       {
         question: "What is the capacity of The Reel Room?",
-        answer: "The facility comfortably accommodates roughly 5 to 150+ attendees depending on layout. The screen room seats about 40–44, the lounge with bar and a 70\" display holds about 60+, and an additional floor (elevator or stairs) can hold 40+—often used for secondary bar service on larger rentals."
+        answer: "The facility comfortably accommodates roughly 5 to 150+ attendees depending on layout. The screen room seats about 40-44, the lounge with bar and a 70\" display holds about 60+, and an additional floor (elevator or stairs) can hold 40+, often used for secondary bar service on larger rentals."
       },
       {
         question: "Do you provide parking?",
@@ -330,7 +330,7 @@ export default function Media() {
     booking: [
       {
         question: "How far in advance should I book my rental?",
-        answer: "We recommend booking at least 4–6 weeks in advance for peak weekend slots and 2–4 weeks for weekdays to secure technical prep time."
+        answer: "We recommend booking at least 4-6 weeks in advance for peak weekend slots and 2-4 weeks for weekdays to secure technical prep time."
       },
       {
         question: "What is your cancellation policy?",
@@ -379,7 +379,7 @@ export default function Media() {
     <div className="space-y-8">
       <div className="text-center mb-4">
         <span className="section-eyebrow">Got questions?</span>
-        <p className="section-tagline">Everything from parking to popcorn—well, the bar part at least.</p>
+        <p className="section-tagline">Everything from parking to popcorn - well, the bar part at least.</p>
       </div>
       {/* FAQ Navigation */}
       <div className="flex flex-wrap gap-2 justify-center mb-8">
@@ -434,7 +434,7 @@ export default function Media() {
     <div className={`min-h-screen ${!isPageLoaded ? 'opacity-0' : 'opacity-100 transition-opacity duration-300'}`}>
       <SEO
         title="Media, Gallery &amp; FAQs"
-        description="Photo gallery, facility videos, and FAQs for The Reel Room—private screening room and production studio rental in Mount Pleasant, Vancouver, BC."
+        description="Photo gallery, facility videos, and FAQs for The Reel Room, private screening room and production studio rental in Mount Pleasant, Vancouver, BC."
         canonical={`${SITE_URL}/media`}
         keywords="Reel Room gallery, Vancouver studio photos, private cinema FAQ, DCP screening Vancouver, production studio Mount Pleasant"
         structuredData={[
@@ -678,7 +678,7 @@ export default function Media() {
       <ReelRoomNavigation />
       
       <main className="pt-20 pb-20 md:pb-0">
-        {/* Hero Section — taller band (~1.5in more) to reveal more of the cover photo */}
+        {/* Hero Section - taller band (~1.5in more) to reveal more of the cover photo */}
         <div className="relative h-[30rem] sm:h-[34rem] lg:h-[38rem] overflow-hidden">
           <div className="absolute inset-0">
             <ResponsivePhoto
@@ -699,7 +699,7 @@ export default function Media() {
                 <span className="hero-cover-eyebrow">Photos, video &amp; answers</span>
                 <h1 className="text-4xl md:text-6xl font-light page-heading mb-4">Media &amp; FAQs</h1>
                 <p className="text-xl mb-2 section-tagline section-tagline--light">
-                  Explore our space through photos and videos—and get the answers you need.
+                  Explore our space through photos and videos, and get the answers you need.
                 </p>
                 <p className="text-lg italic text-brand-cream/70">
                   Peek inside before you book. No spoiler alerts.
@@ -760,7 +760,7 @@ export default function Media() {
             <span className="cta-spotlight__eyebrow">We&apos;re real people</span>
             <h2 className="text-3xl font-light page-heading mb-4">Still Have Questions?</h2>
             <p className="text-gray-300 max-w-2xl mx-auto mb-2 section-tagline section-tagline--light">
-              Didn&apos;t find what you need? Drop us a line—we love talking shop.
+              Didn&apos;t find what you need? Drop us a line - we love talking shop.
             </p>
             <div className="fun-divider" aria-hidden="true"><span className="fun-divider__gem" /></div>
             

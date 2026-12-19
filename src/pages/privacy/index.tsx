@@ -9,7 +9,7 @@ export default function Privacy() {
     <>
       <SEO
         title="Privacy Policy"
-        description="Privacy Policy for The Reel Room — how we handle and protect your personal information when you inquire about or book our Vancouver screening room and studio rental."
+        description="Privacy Policy for The Reel Room - how we handle and protect your personal information when you inquire about or book our Vancouver screening room and studio rental."
         canonical={`${SITE_URL}/privacy`}
       />
       <ReelRoomNavigation />

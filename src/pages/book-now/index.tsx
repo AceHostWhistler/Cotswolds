@@ -23,7 +23,7 @@ export default function BookNow() {
     <>
       <SEO
         title="Book Now"
-        description="Book The Reel Room for private screening room and production studio rental in Mount Pleasant, Vancouver—premieres, DCP screenings, shoots, and corporate productions."
+        description="Book The Reel Room for private screening room and production studio rental in Mount Pleasant, Vancouver - premieres, DCP screenings, shoots, and corporate productions."
         canonical={`${SITE_URL}/book-now`}
         keywords="book Reel Room Vancouver, studio rental booking, private cinema reservation, DCP screening booking Mount Pleasant"
         structuredData={[
@@ -110,14 +110,14 @@ export default function BookNow() {
                 <span className="section-eyebrow block text-center">Two ways to get started</span>
                 <h2 className="text-3xl font-light page-heading text-gray-800 mb-4 text-center">How to Book Reel Room</h2>
                 <p className="section-tagline text-center mb-10">
-                  Email us with questions, or book directly online—either way, we&apos;ll take it from there.
+                  Email us with questions, or book directly online, either way, we&apos;ll take it from there.
                 </p>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
                   <div className="text-panel h-full">
                     <h3 className="text-xl font-light page-heading mb-3 text-gray-800">Questions? Email us</h3>
                     <p className="text-gray-700 mb-4">
-                      Email is best for inquiries—pricing questions, technical specs, custom requests, or if you&apos;re still planning your booking. Send us a note and we&apos;ll reply with answers and next steps.
+                      Email is best for inquiries - pricing questions, technical specs, custom requests, or if you&apos;re still planning your booking. Send us a note and we&apos;ll reply with answers and next steps.
                     </p>
                     <p className="text-gray-700 mb-4">
                       <a href="mailto:info@reelroom.ca" className="text-brand-gold font-semibold hover:underline">info@reelroom.ca</a>
@@ -140,7 +140,7 @@ export default function BookNow() {
                       Use the booking calendar on this page to see live availability, choose your 4-hour block and add-ons, and pay securely. You&apos;ll get an instant confirmation by email.
                     </p>
                     <blockquote className="cinema-quote mb-6 text-base flex-grow">
-                      Groups from 5 to 120+. Booked instantly—no waiting for a reply.
+                      Groups from 5 to 120+. Booked instantly, no waiting for a reply.
                     </blockquote>
                     <div className="text-center mt-auto pt-2">
                       <BookNowLink 
@@ -152,7 +152,7 @@ export default function BookNow() {
                 </div>
 
                 <p className="text-center text-gray-600 body-font text-sm max-w-2xl mx-auto mb-8">
-                  Not sure which to choose? Email if you have questions first; use the booking button when you&apos;re ready to request dates. Both work—we&apos;ll follow up either way.
+                  Not sure which to choose? Email if you have questions first; use the booking button when you&apos;re ready to request dates. Both work - we&apos;ll follow up either way.
                 </p>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -186,7 +186,7 @@ export default function BookNow() {
                         <span className="stat-chip__label">Vancouver</span>
                       </div>
                       <div className="stat-chip">
-                        <span className="stat-chip__value">5–120+</span>
+                        <span className="stat-chip__value">5-120+</span>
                         <span className="stat-chip__label">Capacity</span>
                       </div>
                     </div>

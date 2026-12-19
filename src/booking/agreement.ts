@@ -42,7 +42,7 @@ export function buildAgreement(q: Quote, extras: Extras, renter: Renter = {}): A
     { label: 'Contact', value: [renter.email?.trim(), renter.phone?.trim()].filter(Boolean).join(' · ') || blank },
     {
       label: 'Booking date & time',
-      value: `${formatDateLong(q.date)}, ${formatTimeLabel(q.time)} – ${formatClock(q.end)} (${q.hours}-hour rental period${
+      value: `${formatDateLong(q.date)}, ${formatTimeLabel(q.time)} - ${formatClock(q.end)} (${q.hours}-hour rental period${
         extras.extraHours ? `: ${BLOCK_HOURS}-hour block plus ${plural(extras.extraHours, 'extra hour')}` : ''
       })`,
     },

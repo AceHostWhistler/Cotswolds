@@ -87,7 +87,7 @@ export default function Home() {
     <div className="min-h-screen bg-white">
       <SEO 
         title="Private Screening Room &amp; Production Studio Rental Vancouver"
-        description="Welcome to the Reel Room—private screen room production and studio rental in Mount Pleasant, minutes from downtown Vancouver. Premieres, DCP screenings, shoots, and corporate productions."
+        description="Welcome to the Reel Room, private screen room production and studio rental in Mount Pleasant, minutes from downtown Vancouver. Premieres, DCP screenings, shoots, and corporate productions."
         keywords="private screen room, production rental, studio rental, Vancouver, film screenings, DCP, corporate productions, Mount Pleasant, luxury cinema"
         structuredData={homeStructuredData}
       />
@@ -217,7 +217,7 @@ export default function Home() {
               <p className="section-tagline mb-8">Picture-perfect. Sound-sealed. Yours for the night.</p>
               <div className="fun-divider" aria-hidden="true"><span className="fun-divider__gem" /></div>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto body-font">
-                The Reel Room is a private cinema facility for rent in Mount Pleasant—minutes from downtown Vancouver. Book the screen room and lounge for film premieres and DCP screenings, photo and video shoots, corporate presentations and recordings, reference playback and client reviews, and other licensed production uses.
+                The Reel Room is a private cinema facility for rent in Mount Pleasant, minutes from downtown Vancouver. Book the screen room and lounge for film premieres and DCP screenings, photo and video shoots, corporate presentations and recordings, reference playback and client reviews, and other licensed production uses.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto mt-10">
                 <Link href="/experiences" className="quick-action-card">
@@ -345,7 +345,7 @@ export default function Home() {
                   </div>
                   <h3 className="heading-font text-2xl font-light mt-8">Film Premieres &amp; DCP Screenings</h3>
                   <p className="body-font text-gray-300">
-                    Present your film the way it was meant to be seen. Our private screen room gives filmmakers a professional screening environment for cast, crew, investors, and press—with reference-grade projection, sound, and a lounge for review sessions.
+                    Present your film the way it was meant to be seen. Our private screen room gives filmmakers a professional screening environment for cast, crew, investors, and press, with reference-grade projection, sound, and a lounge for review sessions.
                   </p>
                 </div>
                 
@@ -430,7 +430,7 @@ export default function Home() {
                   </div>
                   <h3 className="heading-font text-2xl font-light mt-8">Production studio use: reference playback</h3>
                   <p className="body-font text-gray-300 max-w-md">
-                    Rent the screen room for colour-critical reviews, client sign-offs, and alternate-cut playback with cinema-scale picture and sound—catering and bar follow your technical schedule.
+                    Rent the screen room for colour-critical reviews, client sign-offs, and alternate-cut playback with cinema-scale picture and sound - catering and bar follow your technical schedule.
                   </p>
                 </div>
               </div>
@@ -457,7 +457,7 @@ export default function Home() {
                   </div>
                   <h3 className="heading-font text-2xl font-light mt-8">Film Premieres &amp; DCP Screenings</h3>
                   <p className="body-font text-gray-300">
-                    Present your film the way it was meant to be seen. Our private screen room gives filmmakers a professional screening environment for cast, crew, investors, and press—with reference-grade projection, sound, and a lounge for review sessions.
+                    Present your film the way it was meant to be seen. Our private screen room gives filmmakers a professional screening environment for cast, crew, investors, and press, with reference-grade projection, sound, and a lounge for review sessions.
                   </p>
                 </div>
                 
@@ -477,7 +477,7 @@ export default function Home() {
                   </div>
                   <h3 className="heading-font text-2xl font-light mt-8">Production studio use: reference playback</h3>
                   <p className="body-font text-gray-300">
-                    Use the room for finishing reviews, agency approvals, and technical playbacks with cinema-scale image and audio. Lighting, sound, and catering are configured around your rental block—built for crews that need a private screening facility, not open programming.
+                    Use the room for finishing reviews, agency approvals, and technical playbacks with cinema-scale image and audio. Lighting, sound, and catering are configured around your rental block, built for crews that need a private screening facility, not open programming.
                   </p>
                 </div>
               </div>
@@ -493,7 +493,7 @@ export default function Home() {
                 <span className="section-eyebrow">The facility</span>
                 <h2 className="text-3xl md:text-4xl font-light heading-font mb-6">The Space</h2>
                 <blockquote className="cinema-quote mb-6">
-                  Reference-grade picture and sound, optional catering and bar—structured around your rental schedule, not open-door hospitality.
+                  Reference-grade picture and sound, optional catering and bar, structured around your rental schedule, not open-door hospitality.
                 </blockquote>
                 <p className="text-lg text-gray-600 body-font">
                   We focus on technical delivery, crew comfort, and a polished environment for screenings, tapings, and client-facing reviews.
@@ -538,10 +538,10 @@ export default function Home() {
                 <span className="section-eyebrow">Lights down, credits roll</span>
                 <h2 className="text-3xl md:text-4xl font-light heading-font mb-6">Premieres &amp; crew screenings</h2>
                 <blockquote className="cinema-quote cinema-quote--dark mb-6">
-                  Finish your post pipeline with a locked cut on the big screen—for cast, crew, investors, and distributor-ready DCP runs.
+                  Finish your post pipeline with a locked cut on the big screen, for cast, crew, investors, and distributor-ready DCP runs.
                 </blockquote>
                 <p className="text-lg text-gray-300 body-font">
-                  Technical prep, holdbacks, and schedule are handled with your production in mind—this is a working screening facility first.
+                  Technical prep, holdbacks, and schedule are handled with your production in mind - this is a working screening facility first.
                 </p>
                 <div className="feature-tags mt-8">
                   <span className="feature-tag feature-tag--dark">DCP playback</span>
@@ -561,11 +561,11 @@ export default function Home() {
                 <span className="section-eyebrow">Beyond the velvet rope</span>
                 <h2 className="text-3xl md:text-4xl font-light heading-font mb-6">Studio &amp; corporate productions</h2>
                 <p className="text-lg text-gray-600 mb-6 body-font">
-                  Book the screen room and lounge for shareholder webcasts, all-hands with picture-in-picture playback, sizzle reels, training modules, and press-screening workflows—all with broadcast-style AV support.
+                  Book the screen room and lounge for shareholder webcasts, all-hands with picture-in-picture playback, sizzle reels, training modules, and press-screening workflows, all with broadcast-style AV support.
                 </p>
                 <div className="text-panel">
                   <p className="text-lg text-gray-700 body-font mb-0">
-                    Layout, connectivity, and run-of-show follow your rental agreement—add-ons stay secondary to the technical brief.
+                    Layout, connectivity, and run-of-show follow your rental agreement - add-ons stay secondary to the technical brief.
                   </p>
                 </div>
                 <div className="mt-8">
@@ -601,7 +601,7 @@ export default function Home() {
               <p className="section-tagline mb-6">Private cinema. Lounge support. Your run-of-show.</p>
               <div className="stat-row">
                 <div className="stat-chip">
-                  <span className="stat-chip__value">85–95+</span>
+                  <span className="stat-chip__value">85-95+</span>
                   <span className="stat-chip__label">Guest capacity</span>
                 </div>
                 <div className="stat-chip">
@@ -625,7 +625,7 @@ export default function Home() {
                 <span className="feature-tag">Crew Q&amp;As</span>
               </div>
               <blockquote className="cinema-quote max-w-2xl mx-auto text-left md:text-center md:border-l-0 md:border-t md:pt-6 md:pl-0 md:bg-none">
-                Schedule-driven, tech-forward, and intended for productions—not open public programming.
+                Schedule-driven, tech-forward, and intended for productions, not open public programming.
               </blockquote>
               <div className="mt-8">
                 <Link
@@ -644,7 +644,7 @@ export default function Home() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <span className="section-eyebrow block text-center">Everything included</span>
             <h2 className="text-3xl md:text-4xl font-light heading-font mb-4 text-center">What our studio rental includes</h2>
-            <p className="section-tagline text-center mb-12">The full package—minus the red carpet. (We can talk about that.)</p>
+            <p className="section-tagline text-center mb-12">The full package, minus the red carpet. (We can talk about that.)</p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {/* Item 1 */}
               <div className="inclusion-card">
@@ -755,7 +755,7 @@ export default function Home() {
         {/* Vibe banner + quick links */}
         <div className="vibe-banner">
           <p className="vibe-banner__quote">&ldquo;Your premiere. Your crew. Your room.&rdquo;</p>
-          <p className="vibe-banner__sub">Mount Pleasant&apos;s private cinema—booked on your schedule.</p>
+          <p className="vibe-banner__sub">Mount Pleasant&apos;s private cinema, booked on your schedule.</p>
         </div>
         <div className="py-12 bg-black text-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

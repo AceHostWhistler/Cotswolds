@@ -36,7 +36,7 @@ export default function Experiences() {
     <div className="min-h-screen">
       <SEO
         title="Studio Use &amp; Pricing"
-        description="Production and studio rental rates at The Reel Room in Mount Pleasant, Vancouver—film premieres, DCP screenings, shoots, and corporate productions."
+        description="Production and studio rental rates at The Reel Room in Mount Pleasant, Vancouver - film premieres, DCP screenings, shoots, and corporate productions."
         canonical={`${SITE_URL}/experiences`}
         keywords="studio rental pricing Vancouver, screen room rates, DCP screening rental, production studio Mount Pleasant, Reel Room pricing"
         structuredData={[
@@ -155,7 +155,7 @@ export default function Experiences() {
                   <p className="flex justify-between gap-4"><span>Weekend morning/lunch</span><span>$2,200</span></p>
                   <p className="flex justify-between gap-4"><span>Weekend evening</span><span>$2,850</span></p>
                 </div>
-                <p className="mt-3 text-center">Weekend = Friday, Saturday &amp; holidays. Morning starts 7 am–12 pm, evening starts 5–8:30 pm.</p>
+                <p className="mt-3 text-center">Weekend = Friday, Saturday &amp; holidays. Morning starts 7 am-12 pm, evening starts 5-8:30 pm.</p>
                 <p className="mt-1 text-center">Special dates: Super Bowl Sunday $5,000 · New Year&apos;s Eve $3,500 · Valentine&apos;s Day $3,000 · December Fri &amp; Sat $3,000.</p>
               </div>
             </div>
@@ -163,7 +163,7 @@ export default function Experiences() {
             <div className="max-w-xl mx-auto mb-16">
               <div className="text-panel text-center">
                 <h4 className="text-lg font-light page-heading mb-2">Need more time?</h4>
-                <p className="text-gray-600 mb-2 body-font">Stay in the room—add hours to your block.</p>
+                <p className="text-gray-600 mb-2 body-font">Stay in the room - add hours to your block.</p>
                 <p className="text-2xl font-light text-brand-gold page-heading">$400/hour</p>
               </div>
             </div>
@@ -199,7 +199,7 @@ export default function Experiences() {
                   <span className="section-eyebrow">Screenings</span>
                   <h3 className="text-2xl font-light page-heading mb-4">DCP &amp; premiere screenings</h3>
                   <p className="text-gray-600 mb-6">
-                    Lock your colour grade and audio mix with a reference screening for cast, crew, financiers, or distributors. The Reel Room is set up as a private cinema stage—not a banquet hall—so playback stays the priority.
+                    Lock your colour grade and audio mix with a reference screening for cast, crew, financiers, or distributors. The Reel Room is set up as a private cinema stage, not a banquet hall, so playback stays the priority.
                   </p>
                   <blockquote className="cinema-quote mb-6 text-base">
                     DCP available upon request.
@@ -207,7 +207,7 @@ export default function Experiences() {
                   <div className="feature-tags mb-6">
                     <span className="feature-tag">Critical viewing</span>
                     <span className="feature-tag">Lounge hospitality</span>
-                    <span className="feature-tag">85–95+ capacity</span>
+                    <span className="feature-tag">85-95+ capacity</span>
                     <span className="feature-tag">Reference projection</span>
                     <span className="feature-tag">Secondary playback</span>
                   </div>
@@ -257,7 +257,7 @@ export default function Experiences() {
                   <span className="section-eyebrow">Finishing suite vibes</span>
                   <h3 className="text-2xl font-light page-heading mb-4">Production studio use: reference playback</h3>
                   <p className="text-gray-600 mb-6">
-                    Rent the room for colour-critical reviews, client approvals, and finishing playbacks where picture and sound have to read true. Service style follows your technical brief—not a preset social package.
+                    Rent the room for colour-critical reviews, client approvals, and finishing playbacks where picture and sound have to read true. Service style follows your technical brief, not a preset social package.
                   </p>
                   <div className="feature-tags mb-6">
                     <span className="feature-tag">Cinema-scale playback</span>

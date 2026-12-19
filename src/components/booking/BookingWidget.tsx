@@ -505,7 +505,7 @@ export default function BookingWidget({ offerKey }: { offerKey?: string } = {}) 
               <>
                 <div className="rr-summary__when">{formatDateLong(q.date)}</div>
                 <div className="rr-summary__time">
-                  {formatTimeLabel(q.time)} – {formatClock(q.end)} · {q.hours} hrs
+                  {formatTimeLabel(q.time)} - {formatClock(q.end)} · {q.hours} hrs
                 </div>
                 {extras.setup && (
                   <div className="rr-summary__setup">

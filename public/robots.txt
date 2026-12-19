@@ -10,7 +10,7 @@ Disallow: /upload/
 Disallow: /test
 Disallow: /calendly-test
 
-# AI search crawlers — allow public marketing pages
+# AI search crawlers - allow public marketing pages
 User-agent: GPTBot
 Allow: /
 Allow: /llms.txt

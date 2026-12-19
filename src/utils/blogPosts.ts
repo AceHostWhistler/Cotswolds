@@ -36,18 +36,18 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'paragraph',
         content:
-          'A DCP is not a file you casually double-click on a laptop. It is the delivery format distributors, festivals, and finishing teams expect when they say they want to see your film on a screen—not in a grading suite, not on a TV in a boardroom. When playback has to match what audiences will see in theatres, you need a room built for it.',
+          'A DCP is not a file you casually double-click on a laptop. It is the delivery format distributors, festivals, and finishing teams expect when they say they want to see your film on a screen, not in a grading suite, not on a TV in a boardroom. When playback has to match what audiences will see in theatres, you need a room built for it.',
       },
       {
         type: 'paragraph',
         content:
-          'The Reel Room is a private screening and production studio in Mount Pleasant, minutes from downtown Vancouver. We rent the full facility—cinema-scale screen room, reference audio path, and lounge—for DCP screenings, premiere runs, technical QC, and client-facing playbacks. This is a working screening facility first: playback stays the priority, not banquet-hall programming.',
+          'The Reel Room is a private screening and production studio in Mount Pleasant, minutes from downtown Vancouver. We rent the full facility - cinema-scale screen room, reference audio path, and lounge - for DCP screenings, premiere runs, technical QC, and client-facing playbacks. This is a working screening facility first: playback stays the priority, not banquet-hall programming.',
       },
       {
         type: 'image',
         src: '/photos/originals/homepage/DSC03125-Enhanced-NR.jpg',
         alt: 'Private screening room at The Reel Room Vancouver with cinema-scale projection',
-        caption: 'The screen room is purpose-built for critical viewing—not a repurposed hall.',
+        caption: 'The screen room is purpose-built for critical viewing, not a repurposed hall.',
       },
       {
         type: 'heading',
@@ -71,7 +71,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'paragraph',
         content:
-          'We configure the room around your technical brief. DCP playback is available upon request—tell us your package type, frame rate, and audio layout when you inquire so we can confirm compatibility before you hold dates.',
+          'We configure the room around your technical brief. DCP playback is available upon request - tell us your package type, frame rate, and audio layout when you inquire so we can confirm compatibility before you hold dates.',
       },
       {
         type: 'heading',
@@ -81,7 +81,7 @@ export const blogPosts: BlogPost[] = [
         type: 'image',
         src: '/photos/originals/homepage/DSC03066-Enhanced-NR.jpg',
         alt: 'Film premiere and DCP screening setup at The Reel Room',
-        caption: 'Present your locked cut the way it was meant to be seen—for cast, crew, investors, and press.',
+        caption: 'Present your locked cut the way it was meant to be seen, for cast, crew, investors, and press.',
       },
       {
         type: 'paragraph',
@@ -91,7 +91,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'list',
         items: [
-          'Cinema-scale projection and sound tuned for critical viewing—not background playback on a bar TV',
+          'Cinema-scale projection and sound tuned for critical viewing, not background playback on a bar TV',
           'Private facility buyout: your run-of-show, your guest list, your schedule',
           'Secondary lounge feed for overflow, hospitality, or separate review areas',
           'On-site coordination so technical prep and room turnover stay on track',
@@ -116,7 +116,7 @@ export const blogPosts: BlogPost[] = [
         type: 'image',
         src: '/photos/originals/homepage/DSC03060-Enhanced-NR.jpg',
         alt: 'Lounge and bar area at The Reel Room for premiere hospitality',
-        caption: 'The lounge supports hospitality and secondary viewing—scoped to your screening, not a preset package.',
+        caption: 'The lounge supports hospitality and secondary viewing, scoped to your screening, not a preset package.',
       },
       {
         type: 'heading',
@@ -151,7 +151,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'paragraph',
         content:
-          'There is a moment in every finishing schedule when the grade has to leave the suite and survive a big screen. Agency stakeholders want to sign off. The director wants one last pass before delivery. Sound needs to read in a room with real dynamics—not just on nearfields. That is reference playback, and it needs a proper screening environment.',
+          'There is a moment in every finishing schedule when the grade has to leave the suite and survive a big screen. Agency stakeholders want to sign off. The director wants one last pass before delivery. Sound needs to read in a room with real dynamics, not just on nearfields. That is reference playback, and it needs a proper screening environment.',
       },
       {
         type: 'paragraph',
@@ -162,7 +162,7 @@ export const blogPosts: BlogPost[] = [
         type: 'image',
         src: '/photos/originals/homepage/DSC03110-Enhanced-NR.jpg',
         alt: 'Reference playback and client review session at The Reel Room Vancouver',
-        caption: 'Finishing-suite energy, cinema-scale picture—built for reviews that actually mean something.',
+        caption: 'Finishing-suite energy, cinema-scale picture, built for reviews that actually mean something.',
       },
       {
         type: 'heading',
@@ -176,7 +176,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'list',
         items: [
-          'Colour and contrast read differently at cinema scale—catch issues before delivery',
+          'Colour and contrast read differently at cinema scale - catch issues before delivery',
           'Surround and LFE playback reveals mix problems a stereo bus will hide',
           'Controlled lighting and seating keep attention on the work, not the room',
           'Private access means unfinished cuts stay unfinished in the room',
@@ -196,12 +196,12 @@ export const blogPosts: BlogPost[] = [
         type: 'image',
         src: '/photos/originals/homepage/DSC03167-Enhanced-NR.jpg',
         alt: 'Corporate and brand production screening at The Reel Room Vancouver',
-        caption: 'Executive presentations, launch films, and shareholder streams—all with cinema-calibre AV.',
+        caption: 'Executive presentations, launch films, and shareholder streams, all with cinema-calibre AV.',
       },
       {
         type: 'quote',
         content:
-          'Service style follows your technical brief—not a preset social package. Tell us how you run reviews and we will align the room.',
+          'Service style follows your technical brief, not a preset social package. Tell us how you run reviews and we will align the room.',
       },
       {
         type: 'heading',
@@ -225,7 +225,7 @@ export const blogPosts: BlogPost[] = [
         type: 'image',
         src: '/photos/originals/homepage/DSC03106-Enhanced-NR.jpg',
         alt: 'Lobby and staircase at The Reel Room Mount Pleasant studio',
-        caption: 'Minutes from downtown Vancouver—easy for clients flying in for a single review session.',
+        caption: 'Minutes from downtown Vancouver, easy for clients flying in for a single review session.',
       },
       {
         type: 'heading',
@@ -234,7 +234,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'paragraph',
         content:
-          'If your next milestone is a client approval, a director sign-off, or a final pass before masters ship, rent a room where playback is the point—not the afterthought. The Reel Room is Mount Pleasant\u2019s private screening facility for teams that take picture and sound seriously.',
+          'If your next milestone is a client approval, a director sign-off, or a final pass before masters ship, rent a room where playback is the point, not the afterthought. The Reel Room is Mount Pleasant\u2019s private screening facility for teams that take picture and sound seriously.',
       },
     ],
   },

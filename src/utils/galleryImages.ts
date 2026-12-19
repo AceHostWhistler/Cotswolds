@@ -5,7 +5,7 @@ export type GalleryImage = {
 
 const studio = (filename: string): GalleryImage => ({
   src: `/photos/originals/homepage/${filename}`,
-  alt: `The Reel Room studio — ${filename.replace(/^DSC|\.jpg$/g, '').replace(/-/g, ' ')}`,
+  alt: `The Reel Room studio - ${filename.replace(/^DSC|\.jpg$/g, '').replace(/-/g, ' ')}`,
 });
 
 const detail = (filename: string): GalleryImage => ({
@@ -13,7 +13,7 @@ const detail = (filename: string): GalleryImage => ({
   alt: 'Food, drink and styling details at The Reel Room studio',
 });
 
-/** Curated gallery — studio and detail photos interleaved for visual variety */
+/** Curated gallery - studio and detail photos interleaved for visual variety */
 export const galleryImages: GalleryImage[] = [
   studio('DSC03125-Enhanced-NR.jpg'),
   detail('reel-room-detail-026.jpg'),
