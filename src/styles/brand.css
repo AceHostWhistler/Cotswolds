@@ -886,3 +886,31 @@ footer li > a[href]:hover { color: var(--color-gold) !important; }
 }
 .hero-cover-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--color-gold); }
 .text-center > .hero-cover-eyebrow::after { content: ''; width: 32px; height: 1px; background: var(--color-gold); }
+
+/* Instagram reel shown as a clean poster card (src/components/InstagramReelCard.tsx) */
+.reel-card { width: 100%; max-width: 400px; margin: 0; }
+.reel-card__frame {
+  position: relative; aspect-ratio: 380 / 473; overflow: hidden; border-radius: 18px; background: #000;
+  border: 1px solid rgba(186, 151, 101, 0.35);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.6), 0 0 0 6px rgba(186, 151, 101, 0.06);
+}
+.reel-card__poster { position: absolute; inset: 0; width: 100%; cursor: pointer; }
+.reel-card__poster img { transition: transform 0.6s ease; }
+.reel-card__poster:hover img { transform: scale(1.04); }
+.reel-card__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.1) 45%, rgba(0, 0, 0, 0.8) 100%); }
+.reel-card__play {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 78px; height: 78px; border-radius: 999px; display: grid; place-items: center; padding-left: 4px;
+  color: #0b0b0c; background: linear-gradient(180deg, #d1b282, var(--color-gold));
+  box-shadow: 0 0 0 10px rgba(186, 151, 101, 0.18), 0 18px 40px -12px rgba(0, 0, 0, 0.7);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.reel-card__poster:hover .reel-card__play { transform: translate(-50%, -50%) scale(1.06); box-shadow: 0 0 0 14px rgba(186, 151, 101, 0.22), 0 18px 40px -12px rgba(0, 0, 0, 0.7); }
+.reel-card__caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px; text-align: left; color: #fff; display: grid; gap: 4px; }
+.reel-card__title { font-family: var(--font-heading); font-weight: 300; font-size: 1.35rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.reel-card__subtitle { font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-gold); }
+.reel-card__crop { position: absolute; inset: 0; overflow: hidden; }
+.reel-card__iframe { position: absolute; left: 0; width: 100%; border: 0; top: -54px; height: calc(100% + 420px); }
+.reel-card__credit { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 0.75rem; letter-spacing: 0.08em; color: #777; }
+.reel-card__credit a { color: var(--color-gold); text-transform: uppercase; letter-spacing: 0.16em; }
+.reel-card__credit a:hover { color: #000; }
