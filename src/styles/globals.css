@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 @import './brand.css';
+@import './booking.css';
 @import url('https://fonts.cdnfonts.com/css/futura-pt');
 
 /* Use font-display: swap to ensure text remains visible during webfont loads */

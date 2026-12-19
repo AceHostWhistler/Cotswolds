@@ -8,7 +8,7 @@ import SimpleImage from '../components/SimpleImage';
 import ResponsivePhoto from '../components/ResponsivePhoto';
 import LazyVimeoPlayer from '../components/LazyVimeoPlayer';
 import { scrollToTop } from '@/utils/scrollUtils';
-import CalendlyPopupLink from '@/components/CalendlyPopupLink';
+import BookNowLink from '@/components/BookNowLink';
 import SEO from '@/components/SEO';
 import { buildServiceSchema, buildWebPageSchema, SITE_URL } from '@/utils/seo';
 
@@ -54,9 +54,9 @@ export default function Experiences() {
             url: `${SITE_URL}/experiences`,
             offers: [
               {
-                name: '4-hour base rental',
-                description: 'Private screen room rental including coordinator and cleaning fees.',
-                price: '2300',
+                name: '4-hour rental, weekday morning',
+                description: 'Private screen room rental including on-site manager and cleaning. Weekday evenings $2,200, weekend mornings $2,350, weekend evenings $2,850.',
+                price: '2000',
               },
               {
                 name: 'Additional hour',
@@ -131,7 +131,7 @@ export default function Experiences() {
         <div className="info-strip">
           <div className="info-strip__inner">
             <span className="info-strip__item"><span className="info-strip__dot" aria-hidden="true" />Mount Pleasant, Vancouver</span>
-            <span className="info-strip__item"><span className="info-strip__dot" aria-hidden="true" />4-hour blocks from $2,300</span>
+            <span className="info-strip__item"><span className="info-strip__dot" aria-hidden="true" />4-hour blocks from $2,000</span>
             <span className="info-strip__item"><span className="info-strip__dot" aria-hidden="true" /><a href="mailto:info@reelroom.ca">info@reelroom.ca</a></span>
           </div>
         </div>
@@ -144,13 +144,17 @@ export default function Experiences() {
             
             <div className="pricing-showcase">
               <p className="pricing-showcase__tagline">Lights. Picture. Your room.</p>
-              <h3 className="text-xl font-light page-heading text-center mb-2 text-brand-cream">Base Rental Rate</h3>
-              <p className="pricing-showcase__price">$2,300</p>
-              <p className="text-center text-brand-cream/75 mt-2 body-font">for a 4-hour rental time slot</p>
+              <h3 className="text-xl font-light page-heading text-center mb-2 text-brand-cream">4-Hour Rental Rates</h3>
+              <p className="pricing-showcase__price">from $2,000</p>
+              <p className="text-center text-brand-cream/75 mt-2 body-font">On-site manager and cleaning included · plus 5% GST</p>
               <div className="pricing-showcase__breakdown">
-                <p>+ On-site coordinator ($255) + Cleaning Fee ($300)</p>
-                <p className="mt-2">Subtotal: $2,855 · + 5% Tax: $142.75</p>
-                <p className="pricing-showcase__total">Final Price: $2,997.75</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 max-w-lg mx-auto text-left">
+                  <p className="flex justify-between gap-4"><span>Weekday morning/lunch</span><span>$2,000</span></p>
+                  <p className="flex justify-between gap-4"><span>Weekday evening</span><span>$2,200</span></p>
+                  <p className="flex justify-between gap-4"><span>Weekend morning/lunch</span><span>$2,350</span></p>
+                  <p className="flex justify-between gap-4"><span>Weekend evening</span><span>$2,850</span></p>
+                </div>
+                <p className="mt-3 text-center">Weekend = Friday &amp; Saturday. Morning starts 7 am–12 pm, evening starts 5–8:30 pm.</p>
               </div>
             </div>
             
@@ -164,16 +168,16 @@ export default function Experiences() {
             
             <div className="text-center mb-16">
               {!isIOS ? (
-                <CalendlyPopupLink 
-                  text="Request a Booking"
-                  className="inline-block bg-black text-white px-8 py-4 rounded-md text-lg transition-colors hover:bg-gray-800"
+                <BookNowLink 
+                  text="Check availability & book"
+                  className="rr-cta-btn rr-cta-btn--dark"
                 />
               ) : (
                 <Link
                   href="/book-now"
-                  className="inline-block bg-black text-white px-8 py-4 rounded-md text-lg transition-colors hover:bg-gray-800"
+                  className="rr-cta-btn rr-cta-btn--dark"
                 >
-                  Request a Booking
+                  Book Your Date
                 </Link>
               )}
             </div>
@@ -206,7 +210,7 @@ export default function Experiences() {
                     <span className="feature-tag">Secondary playback</span>
                   </div>
                   {!isIOS ? (
-                    <CalendlyPopupLink 
+                    <BookNowLink 
                       text="Book a screening rental"
                       className="inline-block bg-black text-white px-6 py-3 rounded-md transition-colors hover:bg-gray-800"
                     />
@@ -261,7 +265,7 @@ export default function Experiences() {
                     <span className="feature-tag">Full facility buyout</span>
                   </div>
                   {!isIOS ? (
-                    <CalendlyPopupLink 
+                    <BookNowLink 
                       text="Book a screening rental"
                       className="inline-block bg-black text-white px-6 py-3 rounded-md transition-colors hover:bg-gray-800"
                     />
@@ -295,7 +299,7 @@ export default function Experiences() {
                     <span className="feature-tag">Controlled guest lists</span>
                   </div>
                   {!isIOS ? (
-                    <CalendlyPopupLink 
+                    <BookNowLink 
                       text="Book a corporate rental"
                       className="inline-block bg-black text-white px-6 py-3 rounded-md transition-colors hover:bg-gray-800"
                     />
@@ -339,11 +343,14 @@ export default function Experiences() {
                     layout="content"
                   />
                 </div>
-                <h3 className="text-xl font-light page-heading mb-3">DCP audio-visual enhancements</h3>
-                <p className="text-gray-600 mb-4">
-                  Take advantage of our reference audio-visual system, with options for specialized lighting, sound, and projection add-ons for your technical brief.
-                </p>
-                <p className="font-semibold text-gray-800">$100 per hour</p>
+                <h3 className="text-xl font-light page-heading mb-3">Add-ons</h3>
+                <ul className="text-gray-600 space-y-3">
+                  <li className="flex justify-between gap-4"><span><strong className="font-semibold text-gray-800">DCP</strong> · for your full booking</span><span className="font-semibold text-gray-800 whitespace-nowrap">$50/hour</span></li>
+                  <li className="flex justify-between gap-4"><span><strong className="font-semibold text-gray-800">Photo booth</strong> · photos included</span><span className="font-semibold text-gray-800 whitespace-nowrap">$1,000</span></li>
+                  <li className="flex justify-between gap-4"><span><strong className="font-semibold text-gray-800">Extra hours</strong></span><span className="font-semibold text-gray-800 whitespace-nowrap">$400/hour</span></li>
+                  <li className="flex justify-between gap-4"><span><strong className="font-semibold text-gray-800">30-minute setup</strong> before your start</span><span className="font-semibold text-gray-800 whitespace-nowrap">Free</span></li>
+                </ul>
+                <p className="text-sm text-gray-500 mt-4">All prices plus GST. Choose add-ons when you book online.</p>
               </div>
             </div>
           </div>
@@ -388,16 +395,16 @@ export default function Experiences() {
             
             <div className="flex justify-center gap-4 flex-wrap">
               {!isIOS ? (
-                <CalendlyPopupLink 
-                  text="Request a Booking"
-                  className="inline-block bg-brand-gold text-black px-6 py-3 rounded-md transition-colors hover:bg-brand-cream"
+                <BookNowLink 
+                  text="Book Your Date"
+                  className="rr-cta-btn"
                 />
               ) : (
                 <Link
                   href="/book-now"
-                  className="inline-block bg-brand-gold text-black px-6 py-3 rounded-md transition-colors hover:bg-brand-cream"
+                  className="rr-cta-btn"
                 >
-                  Request a Booking
+                  Book Your Date
                 </Link>
               )}
               <Link
@@ -418,16 +425,16 @@ export default function Experiences() {
               Contact us for availability and a quote scoped to your screening, shoot, or corporate production.
             </p>
             {!isIOS ? (
-              <CalendlyPopupLink 
-                text="Request a Booking"
-                className="inline-block px-8 py-4 bg-brand-gold text-black rounded-md text-lg font-medium hover:bg-brand-cream transition-colors"
+              <BookNowLink 
+                text="Book Your Date"
+                className="rr-cta-btn"
               />
             ) : (
               <Link 
                 href="/book-now" 
-                className="inline-block px-8 py-4 bg-brand-gold text-black rounded-md text-lg font-medium hover:bg-brand-cream transition-colors"
+                className="rr-cta-btn"
               >
-                Request a Booking
+                Book Your Date
               </Link>
             )}
           </div>

@@ -5,7 +5,7 @@ import ReelRoomNavigation from '@/components/ReelRoomNavigation';
 import ReelRoomFooter from '@/components/ReelRoomFooter';
 import ResponsivePhoto from '@/components/ResponsivePhoto';
 import BlogArticleBody from '@/components/BlogArticleBody';
-import CalendlyPopupLink from '@/components/CalendlyPopupLink';
+import BookNowLink from '@/components/BookNowLink';
 import SEO from '@/components/SEO';
 import { buildArticleSchema, buildWebPageSchema, SITE_URL } from '@/utils/seo';
 import { blogPosts, getAllBlogSlugs, getBlogPost, type BlogPost } from '@/utils/blogPosts';
@@ -106,7 +106,7 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
                 </a>{' '}
                 with your dates and brief, or request a booking online.
               </p>
-              <CalendlyPopupLink
+              <BookNowLink
                 text="Or Book Now Directly"
                 className="inline-block px-8 py-4 bg-brand-gold text-black rounded-md font-medium hover:bg-brand-cream transition-colors"
               />

@@ -4,7 +4,8 @@ import Link from "next/link";
 import ReelRoomNavigation from "@/components/ReelRoomNavigation";
 import ReelRoomFooter from "@/components/ReelRoomFooter";
 import { scrollToTop } from "@/utils/scrollUtils";
-import CalendlyPopupLink from "@/components/CalendlyPopupLink";
+import BookNowLink from "@/components/BookNowLink";
+import BookingWidget from "@/components/booking/BookingWidget";
 import ResponsivePhoto from "@/components/ResponsivePhoto";
 import SEO from "@/components/SEO";
 import { buildWebPageSchema, SITE_URL } from "@/utils/seo";
@@ -81,7 +82,7 @@ export default function BookNow() {
                   Book Vancouver&apos;s private cinema facility for your next screening or production.
                 </p>
                 <p className="text-base text-brand-cream/80 italic">
-                  Email us with questions, or book directly online—either works.
+                  Pick your date and time, add extras, and book instantly online.
                 </p>
               </div>
             </div>
@@ -89,11 +90,23 @@ export default function BookNow() {
 
           <div className="info-strip">
             <div className="info-strip__inner">
-              <span className="info-strip__item"><span className="info-strip__dot" aria-hidden="true" />Typical reply within 1–2 business days</span>
+              <span className="info-strip__item"><span className="info-strip__dot" aria-hidden="true" />Instant online booking</span>
               <span className="info-strip__item"><span className="info-strip__dot" aria-hidden="true" />Groups from 5 to 120+</span>
               <span className="info-strip__item"><span className="info-strip__dot" aria-hidden="true" /><Link href="/experiences" className="text-brand-gold hover:text-brand-cream">View pricing</Link></span>
             </div>
           </div>
+
+          {/* Online booking */}
+          <section id="book" className="scroll-mt-24 bg-neutral-100 py-12 sm:py-16">
+            <div className="max-w-6xl mx-auto px-4">
+              <span className="section-eyebrow block text-center">Book online</span>
+              <h2 className="text-3xl font-light page-heading text-gray-800 mb-3 text-center">Reserve your 4-hour block</h2>
+              <p className="section-tagline text-center mb-8">
+                Live availability, instant confirmation. Prices include the card fee, on-site manager and cleaning, plus GST.
+              </p>
+              <BookingWidget />
+            </div>
+          </section>
 
           {/* Booking Information Content */}
           <div className="max-w-5xl mx-auto px-4 py-12">
@@ -129,17 +142,16 @@ export default function BookNow() {
                   <div className="text-panel h-full flex flex-col">
                     <h3 className="text-xl font-light page-heading mb-3 text-gray-800">Ready to book? Go direct</h3>
                     <p className="text-gray-700 mb-4">
-                      Use our online booking page to request dates and submit your rental details. You&apos;ll be taken to our scheduling page to pick a time and share your event info—we&apos;ll confirm availability from there.
+                      Use the booking calendar on this page to see live availability, choose your 4-hour block and add-ons, and pay securely. You&apos;ll get an instant confirmation by email.
                     </p>
                     <blockquote className="cinema-quote mb-6 text-base flex-grow">
-                      Groups from 5 to 120+. Typical reply within 1–2 business days.
+                      Groups from 5 to 120+. Booked instantly—no waiting for a reply.
                     </blockquote>
                     <div className="text-center mt-auto pt-2">
-                      <CalendlyPopupLink 
-                        text="Or Book Now Directly" 
+                      <BookNowLink 
+                        text="Go to the booking calendar" 
                         className="inline-block px-6 py-3 bg-brand-gold text-black rounded-md font-medium hover:bg-brand-cream transition-colors"
                       />
-                      <p className="text-xs text-gray-500 mt-3">Opens our online booking page</p>
                     </div>
                   </div>
                 </div>
@@ -293,16 +305,15 @@ export default function BookNow() {
             <div className="bg-black text-white rounded-lg shadow-md p-6 text-center">
               <h3 className="text-2xl font-light page-heading mb-4">Ready to request your dates?</h3>
               <p className="text-lg mb-2 text-gray-300">
-                Book directly through our online scheduling page, or email{' '}
+                Book instantly with our online calendar, or email{' '}
                 <a href="mailto:info@reelroom.ca" className="text-brand-gold hover:underline">info@reelroom.ca</a>{' '}
                 if you have questions first.
               </p>
-              <p className="text-sm text-gray-400 mb-6">Either option works—we&apos;ll confirm availability and follow up with next steps.</p>
-              <CalendlyPopupLink 
-                text="Or Book Now Directly" 
+              <p className="text-sm text-gray-400 mb-6">Either way, we&apos;ll help with catering, bar and everything else after you book.</p>
+              <BookNowLink 
+                text="Book online now" 
                 className="inline-block px-8 py-4 bg-brand-gold text-black rounded-md hover:bg-brand-cream transition-colors text-lg font-medium"
               />
-              <p className="text-xs text-gray-500 mt-3">Opens our online booking page</p>
             </div>
           </div>
         </main>

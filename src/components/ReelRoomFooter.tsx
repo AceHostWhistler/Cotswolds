@@ -5,7 +5,7 @@ import BackToTop from './BackToTop';
 const ReelRoomFooter: React.FC = () => {
   return (
     <footer className="bg-black text-white">
-      <div className="container mx-auto px-4 py-8 sm:py-12">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-10 sm:py-14">
         {/* Top section with navigation and logo */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 sm:mb-12">
           {/* Logo section */}

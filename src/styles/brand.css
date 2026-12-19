@@ -87,17 +87,33 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 1.75rem 1.25rem;
+  position: relative;
+  overflow: hidden;
   border: 1px solid rgba(186, 151, 101, 0.35);
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--color-white);
   text-align: center;
-  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
+
+.quick-action-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  width: 40px; height: 2px;
+  transform: translateX(-50%);
+  background: var(--color-gold);
+  transition: width 0.3s ease;
+}
+
+.quick-action-card:hover::before { width: 100%; }
 
 .quick-action-card:hover {
   border-color: var(--color-gold);
   background-color: rgba(241, 227, 197, 0.25);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.35);
 }
 
 .quick-action-card__label {
@@ -115,9 +131,9 @@
   display: block;
   font-family: var(--font-body);
   font-weight: 300;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.45;
-  color: #777;
+  color: #6b6b6b;
   margin-top: 0;
   letter-spacing: 0.01em;
 }
@@ -820,3 +836,43 @@
   text-align: center;
   font-style: italic;
 }
+
+/* Primary call-to-action button (matches the gold nav button) */
+.rr-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.05rem 2.4rem;
+  background: linear-gradient(180deg, #cdae7f, var(--color-gold));
+  color: var(--color-black) !important;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  box-shadow: 0 14px 34px -16px rgba(186, 151, 101, 0.85);
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.rr-cta-btn:hover {
+  background: var(--color-cream);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px -16px rgba(186, 151, 101, 0.9);
+}
+.rr-cta-btn--dark {
+  background: var(--color-black);
+  color: #fff !important;
+  box-shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.7);
+}
+.rr-cta-btn--dark:hover { background: #222; color: #fff !important; }
+
+/* Footer links: one consistent colour (globals.css forces some hrefs white) */
+footer li > a[href] { color: #a3a3a3 !important; letter-spacing: 0.02em; }
+footer li > a[href]:hover { color: var(--color-gold) !important; }
+
+/* Home hero type: legible over the photo, gold rules either side of the eyebrow */
+.hero-title { line-height: 1.12; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55); }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 0.9rem; padding: 0.45rem 1.1rem; border-radius: 999px; background: rgba(0, 0, 0, 0.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: var(--color-cream); }
+.hero-eyebrow::before, .hero-eyebrow::after { content: ''; width: 36px; height: 1px; background: var(--color-gold); }
+.hero-scrim { background: radial-gradient(ellipse 50% 38% at 50% 58%, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.3) 55%, transparent 80%); }
