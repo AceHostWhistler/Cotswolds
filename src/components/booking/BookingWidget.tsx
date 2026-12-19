@@ -347,13 +347,29 @@ export default function BookingWidget() {
                   checked={extras.dcp}
                   onChange={(v) => setExtras((x) => ({ ...x, dcp: v }))}
                 />
-                <Toggle
-                  icon={<Camera size={20} className="rr-addon__icon" />}
-                  name="Photo booth"
-                  desc={`${money(ADDONS.photoBoothPrice)} · photos included`}
-                  checked={extras.photoBooth}
-                  onChange={(v) => setExtras((x) => ({ ...x, photoBooth: v }))}
-                />
+                <div className={`rr-addon${extras.photoBooth ? ' is-on' : ''}`}>
+                  <Camera size={20} className="rr-addon__icon" />
+                  <div className="rr-addon__text">
+                    <div className="rr-addon__name">Photo booth</div>
+                    <div className="rr-addon__desc">
+                      {ADDONS.photoBoothOptions.map((o) => `${o.hours} hrs ${money(o.price)}`).join(' · ')} · photos included
+                    </div>
+                  </div>
+                  <div className="rr-choice" role="radiogroup" aria-label="Photo booth">
+                    {[{ hours: 0, price: 0 }, ...ADDONS.photoBoothOptions].map((o) => (
+                      <button
+                        key={o.hours}
+                        type="button"
+                        role="radio"
+                        aria-checked={extras.photoBooth === o.hours}
+                        className={extras.photoBooth === o.hours ? 'is-selected' : ''}
+                        onClick={() => setExtras((x) => ({ ...x, photoBooth: o.hours }))}
+                      >
+                        {o.hours ? `${o.hours} hrs` : 'None'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
             </>
           ) : (

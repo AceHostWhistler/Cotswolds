@@ -40,8 +40,11 @@ export const ADDONS = {
   dcpHourlyRate: 50,
   /** Free setup time, blocked on the calendar before the start time. */
   setupMinutes: 30,
-  /** Photo booth with photos included, one flat price. */
-  photoBoothPrice: 1000,
+  /** Photo booth with photos included: hours offered and the flat price for each. */
+  photoBoothOptions: [
+    { hours: 2, price: 700 },
+    { hours: 4, price: 1000 },
+  ],
 };
 
 export const CONTACT_EMAIL = 'info@reelroom.ca';

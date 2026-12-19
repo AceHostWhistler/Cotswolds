@@ -82,12 +82,12 @@ export type Guest = {
 };
 
 /** Order for a booking. Metadata holds what is needed to block time and contact the guest. */
-export async function createOrder(q: Quote, guest: Guest, extras: { setup: boolean; dcp: boolean; photoBooth: boolean; extraHours: number }) {
+export async function createOrder(q: Quote, guest: Guest, extras: { setup: boolean; dcp: boolean; photoBooth: number; extraHours: number }) {
   const addons = [
     extras.extraHours ? `+${extras.extraHours}h` : '',
     extras.setup ? 'setup' : '',
     extras.dcp ? 'DCP' : '',
-    extras.photoBooth ? 'photo booth' : '',
+    extras.photoBooth ? `photo booth ${extras.photoBooth}h` : '',
   ].filter(Boolean);
   const { order } = await square<{ order: SquareOrder }>('POST', '/v2/orders', {
     idempotency_key: randomUUID(),

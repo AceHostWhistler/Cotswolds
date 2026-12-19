@@ -17,10 +17,11 @@ export type Extras = {
   extraHours: number;
   setup: boolean;
   dcp: boolean;
-  photoBooth: boolean;
+  /** Photo booth hours: 0 (none) or one of ADDONS.photoBoothOptions. */
+  photoBooth: number;
 };
 
-export const NO_EXTRAS: Extras = { extraHours: 0, setup: false, dcp: false, photoBooth: false };
+export const NO_EXTRAS: Extras = { extraHours: 0, setup: false, dcp: false, photoBooth: 0 };
 
 /** A time range in milliseconds since the epoch, end exclusive. */
 export type Interval = { start: number; end: number };
@@ -61,13 +62,17 @@ export function periodOf(time: string): Period | null {
   return null;
 }
 
+export function photoBoothOption(hours: number) {
+  return ADDONS.photoBoothOptions.find((o) => o.hours === hours);
+}
+
 export function normalizeExtras(raw: Partial<Extras> | undefined): Extras {
   const n = Math.floor(Number(raw?.extraHours ?? 0));
   return {
     extraHours: Number.isFinite(n) ? Math.min(Math.max(n, 0), ADDONS.maxExtraHours) : 0,
     setup: !!raw?.setup,
     dcp: !!raw?.dcp,
-    photoBooth: !!raw?.photoBooth,
+    photoBooth: photoBoothOption(Number(raw?.photoBooth))?.hours ?? 0,
   };
 }
 
@@ -101,8 +106,9 @@ export function quote(date: string, time: string, extrasIn: Partial<Extras>): Qu
   if (extras.dcp) {
     lines.push({ key: 'dcp', label: `DCP · ${hours} hours × $${ADDONS.dcpHourlyRate}`, amount: hours * ADDONS.dcpHourlyRate });
   }
-  if (extras.photoBooth) {
-    lines.push({ key: 'photoBooth', label: 'Photo booth (photos included)', amount: ADDONS.photoBoothPrice });
+  const booth = photoBoothOption(extras.photoBooth);
+  if (booth) {
+    lines.push({ key: 'photoBooth', label: `Photo booth · ${booth.hours} hours (photos included)`, amount: booth.price });
   }
   if (extras.setup) {
     lines.push({ key: 'setup', label: `${ADDONS.setupMinutes}-minute setup before start`, amount: 0 });

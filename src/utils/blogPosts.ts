@@ -215,7 +215,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'list',
         items: [
-          'Optional DCP for your full booking ($50/hour) and a photo booth with photos included ($1,000)',
+          'Optional DCP for your full booking ($50/hour) and a photo booth with photos included (2 hours $700, 4 hours $1,000)',
           'Capacity from intimate five-person reviews to 120+ guest premieres',
           'Four-hour rental from $2,000 (weekday morning) to $2,850 (weekend evening), manager and cleaning included; additional hours at $400/hour',
           'Email info@reelroom.ca for specs, or use our online booking flow to request dates',

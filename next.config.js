@@ -144,6 +144,16 @@ const nextConfig = {
   experimental: {
     // Improve page loading performance with stable option
     scrollRestoration: true,
+    // node-ical loads these through ESM imports that Vercel's file tracing misses.
+    outputFileTracingIncludes: {
+      '/api/booking/*': [
+        './node_modules/node-ical/**',
+        './node_modules/rrule-temporal/**',
+        './node_modules/temporal-polyfill/**',
+        './node_modules/temporal-spec/**',
+        './node_modules/temporal-utils/**',
+      ],
+    },
   },
   async redirects() {
     return [

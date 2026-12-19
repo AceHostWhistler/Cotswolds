@@ -107,6 +107,11 @@
 .rr-addon.is-on .rr-switch { background: var(--rr-gold); }
 .rr-addon.is-on .rr-switch::after { transform: translateX(18px); }
 .rr-addon input:focus-visible + .rr-switch { outline: 2px solid var(--rr-cream); outline-offset: 2px; }
+.rr-choice { display: inline-flex; border: 1px solid var(--rr-line); border-radius: 999px; padding: 3px; gap: 2px; flex-shrink: 0; }
+.rr-choice button { padding: 6px 12px; border-radius: 999px; font-size: 13px; color: rgba(255, 255, 255, 0.7); white-space: nowrap; transition: all 0.15s; }
+.rr-choice button:hover { color: #fff; }
+.rr-choice button.is-selected { background: linear-gradient(180deg, #d1b282, var(--rr-gold)); color: #0b0b0c; }
+@media (max-width: 480px) { .rr-addon { flex-wrap: wrap; } .rr-choice { margin-left: 56px; } }
 .rr-stepper { display: inline-flex; align-items: center; border: 1px solid var(--rr-line); border-radius: 999px; overflow: hidden; }
 .rr-stepper button { width: 34px; height: 32px; color: var(--rr-cream); font-size: 18px; }
 .rr-stepper button:disabled { opacity: 0.3; }

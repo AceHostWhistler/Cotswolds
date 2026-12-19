@@ -346,7 +346,7 @@ export default function Experiences() {
                 <h3 className="text-xl font-light page-heading mb-3">Add-ons</h3>
                 <ul className="text-gray-600 space-y-3">
                   <li className="flex justify-between gap-4"><span><strong className="font-semibold text-gray-800">DCP</strong> · for your full booking</span><span className="font-semibold text-gray-800 whitespace-nowrap">$50/hour</span></li>
-                  <li className="flex justify-between gap-4"><span><strong className="font-semibold text-gray-800">Photo booth</strong> · photos included</span><span className="font-semibold text-gray-800 whitespace-nowrap">$1,000</span></li>
+                  <li className="flex justify-between gap-4"><span><strong className="font-semibold text-gray-800">Photo booth</strong> · photos included</span><span className="font-semibold text-gray-800 whitespace-nowrap">2 hrs $700 · 4 hrs $1,000</span></li>
                   <li className="flex justify-between gap-4"><span><strong className="font-semibold text-gray-800">Extra hours</strong></span><span className="font-semibold text-gray-800 whitespace-nowrap">$400/hour</span></li>
                   <li className="flex justify-between gap-4"><span><strong className="font-semibold text-gray-800">30-minute setup</strong> before your start</span><span className="font-semibold text-gray-800 whitespace-nowrap">Free</span></li>
                 </ul>
