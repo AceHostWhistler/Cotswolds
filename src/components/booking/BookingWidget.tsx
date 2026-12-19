@@ -49,10 +49,15 @@ export default function BookingWidget() {
     setLoading(true);
     setLoadError(null);
     try {
-      const params = first ? `?from=${first}&to=${monthEnd(first)}` : '';
-      const res = await fetch(`/api/booking/availability${params}`);
-      const json: Availability = await res.json();
-      if (!res.ok) throw new Error((json as any).error || 'Could not load availability.');
+      // A timestamp and no-store keep browsers from reusing an old (or error) response.
+      const params = new URLSearchParams({ t: String(Date.now()) });
+      if (first) {
+        params.set('from', first);
+        params.set('to', monthEnd(first));
+      }
+      const res = await fetch(`/api/booking/availability?${params}`, { cache: 'no-store' });
+      const json: Availability | null = await res.json().catch(() => null);
+      if (!res.ok || !json) throw new Error((json as any)?.error || 'We could not load the calendar just now. Please try again.');
       setAvail(json);
       setWindows((w) => ({ ...w, [json.from]: json }));
       if (!first) setMonth(monthStart(json.range.first));
