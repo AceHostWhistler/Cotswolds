@@ -53,10 +53,17 @@ const nextConfig = {
             value: 'origin-when-cross-origin',
           },
           {
+            // Browsers re-check pages on every visit (so a new deploy shows at once);
+            // Vercel's CDN keeps them for an hour and is cleared on each deploy.
             key: 'Cache-Control',
-            value: 'public, max-age=3600, stale-while-revalidate=86400',
+            value: 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400',
           },
         ],
+      },
+      {
+        // Never cache API responses, errors included.
+        source: '/api/:path*',
+        headers: [{ key: 'Cache-Control', value: 'no-store' }],
       },
       {
         // Cache static assets longer
