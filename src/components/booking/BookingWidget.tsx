@@ -5,6 +5,7 @@ import { ADDONS, BLOCK_HOURS, CONTACT_EMAIL, GST_PERCENT, MIN_SPEND_TIERS, Perio
 import { Extras, Interval, NO_EXTRAS, champagneText, money, quote, slotState, startTimes, dayTypeOf, datesBetween } from '@/booking/slots';
 import { addDays, formatClock, formatDateLong, formatMoment, formatTimeLabel, weekdayOf } from '@/booking/time';
 import { rateFor } from '@/booking/pricing';
+import { buildAgreement, VENUE_ADDRESS, VENUE_OWNER } from '@/booking/agreement';
 import { squareKeysPresent, useSquareCard } from './useSquareCard';
 
 type Availability = { from: string; to: string; range: { first: string; last: string }; busy: Interval[]; paymentsReady: boolean; calendarReady?: boolean };
@@ -458,14 +459,16 @@ export default function BookingWidget() {
                 </p>
               )}
 
+              {q && <AgreementPanel agreement={buildAgreement(q, extras, guest)} />}
+
               <label className="rr-terms">
                 <input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} />
                 <span>
-                  I agree to the Reel Room{' '}
+                  I have read and agree to the Venue Rental Agreement above for this booking (also on our{' '}
                   <Link href="/terms" target="_blank" className="underline">
-                    terms of rental
+                    terms page
                   </Link>
-                  .
+                  ).
                 </span>
               </label>
               {payError && <p className="rr-error">{payError}</p>}
@@ -586,5 +589,49 @@ function Field({
       <span>{label}</span>
       <input type={type} value={value} onChange={(e) => onChange(e.target.value)} autoComplete={autoComplete} required={required} min={type === 'number' ? 1 : undefined} />
     </label>
+  );
+}
+
+function AgreementPanel({ agreement }: { agreement: ReturnType<typeof buildAgreement> }) {
+  return (
+    <details className="rr-agreement" open>
+      <summary>
+        <span>Your Venue Rental Agreement</span>
+        <span className="rr-agreement__hint">Filled in from your booking</span>
+      </summary>
+      <div className="rr-agreement__body">
+        <p className="rr-agreement__owner">
+          {VENUE_OWNER} · {VENUE_ADDRESS}
+        </p>
+        <p>{agreement.intro}</p>
+        <dl className="rr-agreement__details">
+          {agreement.details.map((d) => (
+            <React.Fragment key={d.label}>
+              <dt>{d.label}</dt>
+              <dd>{d.value}</dd>
+            </React.Fragment>
+          ))}
+        </dl>
+        {agreement.sections.map((s) => (
+          <section key={s.heading}>
+            <h4>{s.heading}</h4>
+            <ol>
+              {s.items.map((i, n) => (
+                <li key={n}>
+                  {i.title && <strong>{i.title}: </strong>}
+                  {i.text}
+                </li>
+              ))}
+            </ol>
+            {s.notice && (
+              <p className="rr-agreement__notice">
+                <strong>{s.notice.title}: </strong>
+                {s.notice.text}
+              </p>
+            )}
+          </section>
+        ))}
+      </div>
+    </details>
   );
 }

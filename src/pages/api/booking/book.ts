@@ -143,7 +143,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   try {
-    await sendBookingEmails(q, guest, order.id, done.receipt_url);
+    await sendBookingEmails(q, extras, guest, order.id, done.receipt_url);
   } catch (e) {
     console.error('[booking] emails failed for order', order.id, e);
   }

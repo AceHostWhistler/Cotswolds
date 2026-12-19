@@ -176,3 +176,18 @@
 .rr-tiers strong { color: var(--rr-gold); font-weight: 500; }
 .rr-summary__lines .is-discount { color: #9fd3a8; }
 @media (max-width: 480px) { .rr-addon--wide .rr-choice button { padding: 6px 6px; font-size: 12px; } }
+
+/* Per-booking rental agreement on the payment step */
+.rr-agreement { margin-top: 20px; border: 1px solid var(--rr-line); border-radius: 14px; background: rgba(255, 255, 255, 0.02); }
+.rr-agreement summary { cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 18px; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--rr-gold); }
+.rr-agreement__hint { font-size: 11px; color: rgba(255, 255, 255, 0.45); letter-spacing: 0.04em; text-transform: none; }
+.rr-agreement__body { max-height: 360px; overflow-y: auto; padding: 0 18px 18px; font-size: 13px; line-height: 1.6; color: rgba(255, 255, 255, 0.72); }
+.rr-agreement__owner { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.45); margin-bottom: 8px; }
+.rr-agreement__details { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 12px 0; padding: 12px 0; border-top: 1px solid var(--rr-line); border-bottom: 1px solid var(--rr-line); }
+.rr-agreement__details dt { color: rgba(255, 255, 255, 0.45); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 2px; }
+.rr-agreement__details dd { color: #fff; }
+.rr-agreement h4 { margin: 14px 0 6px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; }
+.rr-agreement ol { list-style: lower-alpha; padding-left: 20px; display: grid; gap: 6px; }
+.rr-agreement strong { color: #fff; font-weight: 500; }
+.rr-agreement__notice { margin-top: 8px; border-left: 3px solid var(--rr-gold); padding: 8px 12px; background: rgba(186, 151, 101, 0.08); }
+@media (max-width: 480px) { .rr-agreement__details { grid-template-columns: 1fr; gap: 2px; } .rr-agreement__details dd { margin-bottom: 8px; } }

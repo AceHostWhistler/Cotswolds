@@ -1,6 +1,7 @@
 import nodemailer from 'nodemailer';
 import { CONTACT_EMAIL } from '../config';
-import { money, type Quote } from '../slots';
+import { money, type Extras, type Quote } from '../slots';
+import { agreementHtml, buildAgreement } from '../agreement';
 import { formatClock, formatMoment } from '../time';
 import type { Guest } from './square';
 
@@ -72,13 +73,14 @@ function summaryHtml(q: Quote, guest: Guest) {
     <p>Event: ${esc(guest.eventType)} · ${esc(guest.headcount)} guests</p>`;
 }
 
-export async function sendBookingEmails(q: Quote, guest: Guest, orderId: string, receiptUrl?: string) {
+export async function sendBookingEmails(q: Quote, extras: Extras, guest: Guest, orderId: string, receiptUrl?: string) {
   const from = process.env.SMTP_USER;
   if (!from || !process.env.SMTP_PASSWORD) {
     console.error('[booking] SMTP_USER / SMTP_PASSWORD not set; booking emails not sent for order', orderId);
     return;
   }
   const notify = process.env.BOOKING_NOTIFY_EMAIL || CONTACT_EMAIL;
+  const agreement = agreementHtml(buildAgreement(q, extras, guest), guest.name, new Date());
   const mail = transporter();
   const results = await Promise.allSettled([
     mail.sendMail({
@@ -91,7 +93,8 @@ export async function sendBookingEmails(q: Quote, guest: Guest, orderId: string,
         <p>${esc(guest.name)}${guest.company ? ` · ${esc(guest.company)}` : ''}<br/>
         <a href="mailto:${esc(guest.email)}">${esc(guest.email)}</a> · ${esc(guest.phone)}</p>
         ${guest.notes ? `<p><strong>Notes:</strong><br/>${esc(guest.notes).replace(/\n/g, '<br/>')}</p>` : ''}
-        <p style="color:#666;font-size:12px">Square order ${esc(orderId)}. The attached invite adds this booking to the Outlook calendar.</p>`,
+        <p style="color:#666;font-size:12px">Square order ${esc(orderId)}. The attached invite adds this booking to the Outlook calendar.</p>
+        ${agreement}`,
       icalEvent: { method: 'REQUEST', filename: 'reel-room-booking.ics', content: invite(q, guest, orderId, from, notify) },
     }),
     mail.sendMail({
@@ -105,7 +108,9 @@ export async function sendBookingEmails(q: Quote, guest: Guest, orderId: string,
         ${receiptUrl ? `<p><a href="${esc(receiptUrl)}">View your Square receipt</a></p>` : ''}
         <p>We'll be in touch to introduce you to our catering and bar team and help plan your event.
         Questions anytime: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
-        <p>The Reel Room · Mount Pleasant, Vancouver</p>`,
+        <p>The Reel Room · Mount Pleasant, Vancouver</p>
+        <p>Your rental agreement for this booking is below for your records.</p>
+        ${agreement}`,
     }),
   ]);
   results.forEach((r) => r.status === 'rejected' && console.error('[booking] email failed for order', orderId, r.reason));
