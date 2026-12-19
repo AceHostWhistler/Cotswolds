@@ -156,7 +156,8 @@ export default function Experiences() {
                   <p className="flex justify-between gap-4"><span>Weekend morning/lunch</span><span>$2,350</span></p>
                   <p className="flex justify-between gap-4"><span>Weekend evening</span><span>$2,850</span></p>
                 </div>
-                <p className="mt-3 text-center">Weekend = Friday &amp; Saturday. Morning starts 7 am–12 pm, evening starts 5–8:30 pm.</p>
+                <p className="mt-3 text-center">Weekend = Friday, Saturday &amp; holidays. Morning starts 7 am–12 pm, evening starts 5–8:30 pm.</p>
+                <p className="mt-1 text-center">Special dates: Super Bowl Sunday $5,000 · New Year&apos;s Eve $3,500 · Valentine&apos;s Day $3,000 · December Fri &amp; Sat $3,000.</p>
               </div>
             </div>
             

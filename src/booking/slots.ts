@@ -6,12 +6,11 @@ import {
   MAX_MONTHS_AHEAD,
   MIN_NOTICE_HOURS,
   Period,
-  RATES,
   START_STEP_MINUTES,
   START_WINDOWS,
-  WEEKEND_DAYS,
 } from './config';
-import { addDays, minutesToTime, timeToMinutes, weekdayOf, zonedDateKey, zonedTimeToUtc } from './time';
+import { addDays, minutesToTime, timeToMinutes, zonedDateKey, zonedTimeToUtc } from './time';
+import { rateFor } from './pricing';
 
 export type Extras = {
   extraHours: number;
@@ -46,8 +45,9 @@ export type Quote = {
   blockEnd: Date;
 };
 
+/** Weekend for Fri/Sat, holidays and special dates (used for calendar shading). */
 export function dayTypeOf(date: string): DayType {
-  return WEEKEND_DAYS.includes(weekdayOf(date)) ? 'weekend' : 'weekday';
+  return rateFor(date, 'evening').dayType;
 }
 
 export function startTimes(period: Period): string[] {
@@ -84,16 +84,14 @@ export function quote(date: string, time: string, extrasIn: Partial<Extras>): Qu
   const period = periodOf(time);
   if (!period) return null;
   const extras = normalizeExtras(extrasIn);
-  const dayType = dayTypeOf(date);
+  const rate = rateFor(date, period);
   const hours = BLOCK_HOURS + extras.extraHours;
 
-  const dayLabel = dayType === 'weekend' ? 'Weekend' : 'Weekday';
-  const periodLabel = period === 'morning' ? 'morning/lunch' : 'evening';
   const lines: QuoteLine[] = [
     {
       key: 'rental',
-      label: `${dayLabel} ${periodLabel} rental · ${BLOCK_HOURS} hours (manager & cleaning included)`,
-      amount: RATES[dayType][period],
+      label: `${rate.label} rental · ${BLOCK_HOURS} hours (manager & cleaning included)`,
+      amount: rate.amount,
     },
   ];
   if (extras.extraHours) {
@@ -123,7 +121,7 @@ export function quote(date: string, time: string, extrasIn: Partial<Extras>): Qu
     date,
     time,
     period,
-    dayType,
+    dayType: rate.dayType,
     hours,
     lines,
     subtotal,
@@ -156,8 +154,22 @@ export function slotState(q: Quote, busy: Interval[], now = new Date()): SlotSta
   if (q.date > last) return 'out-of-range';
   if (q.start.getTime() < now.getTime() + MIN_NOTICE_HOURS * 3600_000) return 'too-soon';
   const block = { start: q.blockStart.getTime(), end: q.blockEnd.getTime() };
-  return busy.some((b) => overlaps(block, b)) ? 'booked' : 'open';
+  if (busy.some((b) => overlaps(block, b))) return 'booked';
+  // One booking per morning and one per evening: anything already in that part of the day closes it.
+  const period = periodOf(q.time);
+  if (period) {
+    const w = PERIOD_SPAN[period];
+    const span = { start: zonedTimeToUtc(q.date, w.from).getTime(), end: zonedTimeToUtc(addDays(q.date, w.toNextDay ? 1 : 0), w.to).getTime() };
+    if (busy.some((b) => overlaps(span, b))) return 'booked';
+  }
+  return 'open';
 }
+
+/** The part of the day each period covers, for the one-booking-per-period rule. */
+const PERIOD_SPAN: Record<Period, { from: string; to: string; toNextDay: boolean }> = {
+  morning: { from: '07:00', to: '16:00', toNextDay: false },
+  evening: { from: '17:00', to: '02:00', toNextDay: true },
+};
 
 /** Every date from `from` to `to`, inclusive. */
 export function datesBetween(from: string, to: string): string[] {

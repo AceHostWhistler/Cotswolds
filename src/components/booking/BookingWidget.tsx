@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, Check, Clock, Film, Camera, Timer, Loader2, 
 import { ADDONS, BLOCK_HOURS, CONTACT_EMAIL, GST_PERCENT, Period, RATES, START_WINDOWS } from '@/booking/config';
 import { Extras, Interval, NO_EXTRAS, money, quote, slotState, startTimes, dayTypeOf, datesBetween } from '@/booking/slots';
 import { addDays, formatClock, formatDateLong, formatMoment, formatTimeLabel, weekdayOf } from '@/booking/time';
+import { rateFor } from '@/booking/pricing';
 import { squareKeysPresent, useSquareCard } from './useSquareCard';
 
 type Availability = { from: string; to: string; range: { first: string; last: string }; busy: Interval[]; paymentsReady: boolean; calendarReady?: boolean };
@@ -268,7 +269,7 @@ export default function BookingWidget() {
                   <span><i className="rr-day__dot" /> Open</span>
                   <span><i className="rr-day__dot is-some" /> Partly booked</span>
                   <span><i className="rr-day__dot is-full" /> Booked</span>
-                  <span className="rr-cal__legend-weekend">Fri & Sat = weekend rates</span>
+                  <span className="rr-cal__legend-weekend">Shaded = Fri, Sat &amp; holiday rates</span>
                 </div>
                 {loadError && (
                   <p className="rr-error mt-4">
@@ -289,13 +290,13 @@ export default function BookingWidget() {
                   <p className="text-brand-cream mb-1">{formatDateLong(date)}</p>
                   {PERIODS.map((p) => {
                     const slots = openTimes(date, p);
-                    const dt = dayTypeOf(date);
+                    const rate = rateFor(date, p);
                     return (
                       <div key={p} className="rr-period">
                         <div className="rr-period__head">
                           <span className="rr-period__name">{START_WINDOWS[p].label}</span>
                           <span className="rr-period__price">
-                            {money(RATES[dt][p])} <small>+ GST · {BLOCK_HOURS} hrs</small>
+                            {money(rate.amount)} <small>+ GST · {BLOCK_HOURS} hrs</small>
                           </span>
                         </div>
                         <div className="rr-times">
@@ -505,7 +506,7 @@ export default function BookingWidget() {
                   <li><span>Weekend morning</span><span>{money(RATES.weekend.morning)}</span></li>
                   <li><span>Weekend evening</span><span>{money(RATES.weekend.evening)}</span></li>
                 </ul>
-                <p className="text-xs text-white/50 mt-3">{BLOCK_HOURS}-hour blocks · on-site manager and cleaning included · plus GST</p>
+                <p className="text-xs text-white/50 mt-3">{BLOCK_HOURS}-hour blocks · on-site manager and cleaning included · plus GST. Holidays are weekend rates; special dates are priced on the calendar.</p>
               </>
             )}
             <ul className="rr-summary__perks">
