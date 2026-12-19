@@ -38,7 +38,6 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
         title={post.title}
         description={post.description}
         canonical={articleUrl}
-        ogImage={post.ogImage}
         ogType="article"
         keywords={post.keywords}
         structuredData={[

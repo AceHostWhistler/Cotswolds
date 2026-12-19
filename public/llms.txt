@@ -8,6 +8,7 @@ The Reel Room is a private cinema facility for professional and technical use—
 
 ## Location
 
+- Address: 120 W 8th Ave, Vancouver, BC
 - Neighborhood: Mount Pleasant
 - City: Vancouver
 - Province: British Columbia (BC)
@@ -40,11 +41,14 @@ The Reel Room is a private cinema facility for professional and technical use—
 
 ## Pricing overview
 
-- Base 4-hour studio rental from $2,300 (plus coordinator, cleaning, and tax)
+- 4-hour blocks from $2,000 (weekday morning); weekday evening $2,350, weekend morning $2,200, weekend evening $2,850
+- On-site manager and cleaning included; plus 5% GST
+- Holidays are priced at weekend rates; some special dates (New Year's Eve, Valentine's Day, Super Bowl Sunday, December weekends) have their own prices
 - Additional hours available at $400/hour
+- Add-ons: DCP playback $50/hour, photo booth (2 hours $700, 4 hours $1,000), free 30-minute setup
 - See https://www.reelroom.ca/experiences for current rates
 
 ## Booking
 
+- Book online with live availability and instant confirmation: https://www.reelroom.ca/book-now
 - Email inquiries: info@reelroom.ca
-- Book online: https://www.reelroom.ca/book-now

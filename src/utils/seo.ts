@@ -1,11 +1,20 @@
 export const SITE_URL = 'https://www.reelroom.ca';
 
+/** The branded link-preview card used by every page. */
+export const SHARE_IMAGE = {
+  path: '/brand/share/reel-room-share.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'The Reel Room, private cinema in Mount Pleasant, Vancouver',
+};
+
 export const BUSINESS = {
   name: 'The Reel Room',
   legalName: 'The Reel Room Vancouver',
   description:
     'Private screening room and production studio rental in Mount Pleasant, Vancouver, BC. Film premieres, DCP screenings, shoots, and corporate productions.',
   email: 'info@reelroom.ca',
+  streetAddress: '120 W 8th Ave',
   locality: 'Vancouver',
   region: 'BC',
   country: 'CA',
@@ -27,13 +36,13 @@ export const localBusinessSchema = {
   name: BUSINESS.name,
   description: BUSINESS.description,
   url: SITE_URL,
-  image: `${SITE_URL}/reel-room-logo.png`,
-  logo: `${SITE_URL}/favicons/Logo%20Reel%20Room.png`,
+  image: `${SITE_URL}${SHARE_IMAGE.path}`,
+  logo: `${SITE_URL}/brand/share/icon-512.png`,
   priceRange: BUSINESS.priceRange,
   email: BUSINESS.email,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: BUSINESS.neighborhood,
+    streetAddress: BUSINESS.streetAddress,
     addressLocality: BUSINESS.locality,
     addressRegion: BUSINESS.region,
     addressCountry: BUSINESS.country,

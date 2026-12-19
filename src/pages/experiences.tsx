@@ -38,7 +38,6 @@ export default function Experiences() {
         title="Studio Use &amp; Pricing"
         description="Production and studio rental rates at The Reel Room in Mount Pleasant, Vancouver—film premieres, DCP screenings, shoots, and corporate productions."
         canonical={`${SITE_URL}/experiences`}
-        ogImage="/photos/optimized/DSC03081-Enhanced-NR-1280.jpg"
         keywords="studio rental pricing Vancouver, screen room rates, DCP screening rental, production studio Mount Pleasant, Reel Room pricing"
         structuredData={[
           buildWebPageSchema({

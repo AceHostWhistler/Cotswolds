@@ -1,12 +1,11 @@
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import { SITE_URL, normalizeStructuredData, type StructuredData } from '@/utils/seo';
+import { SHARE_IMAGE, SITE_URL, normalizeStructuredData, type StructuredData } from '@/utils/seo';
 
 interface SEOProps {
   title: string;
   description: string;
   canonical?: string;
-  ogImage?: string;
   ogType?: string;
   keywords?: string;
   noindex?: boolean;
@@ -17,7 +16,6 @@ const SEO: React.FC<SEOProps> = ({
   title,
   description,
   canonical,
-  ogImage = '/reel-room-logo.png',
   ogType = 'website',
   keywords = 'private screen room, production rental, studio rental, Vancouver, film screenings, DCP, corporate productions, Mount Pleasant',
   noindex = false,
@@ -30,7 +28,8 @@ const SEO: React.FC<SEOProps> = ({
     SITE_URL
   );
   const formattedTitle = `${title} | The Reel Room Vancouver`;
-  const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogImage}`;
+  // Every page shares the same branded preview card (texts, social posts, search results).
+  const shareImage = `${SITE_URL}${SHARE_IMAGE.path}`;
   const schemaBlocks = normalizeStructuredData(structuredData);
 
   return (
@@ -47,7 +46,12 @@ const SEO: React.FC<SEOProps> = ({
       <meta property="og:url" content={canonicalPath} />
       <meta property="og:title" content={formattedTitle} />
       <meta property="og:description" content={description} />
-      <meta property="og:image" content={absoluteOgImage} />
+      <meta property="og:image" content={shareImage} />
+      <meta property="og:image:secure_url" content={shareImage} />
+      <meta property="og:image:type" content="image/jpeg" />
+      <meta property="og:image:width" content={String(SHARE_IMAGE.width)} />
+      <meta property="og:image:height" content={String(SHARE_IMAGE.height)} />
+      <meta property="og:image:alt" content={SHARE_IMAGE.alt} />
       <meta property="og:site_name" content="The Reel Room Vancouver" />
       <meta property="og:locale" content="en_CA" />
 
@@ -55,7 +59,8 @@ const SEO: React.FC<SEOProps> = ({
       <meta name="twitter:url" content={canonicalPath} />
       <meta name="twitter:title" content={formattedTitle} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={absoluteOgImage} />
+      <meta name="twitter:image" content={shareImage} />
+      <meta name="twitter:image:alt" content={SHARE_IMAGE.alt} />
       <meta name="twitter:site" content="@reelroomvancouver" />
 
       {noindex ? (

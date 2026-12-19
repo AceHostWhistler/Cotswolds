@@ -1,45 +1,31 @@
-import { NextApiRequest, NextApiResponse } from 'next';
-import fs from 'fs';
-import path from 'path';
+import type { NextApiRequest, NextApiResponse } from 'next';
+import { blogPosts } from '@/utils/blogPosts';
+import { SITE_URL } from '@/utils/seo';
 
-const SITE_URL = 'https://www.reelroom.ca';
-
-const SITEMAP_PAGES = [
+/** Served at /sitemap.xml (see the rewrite in next.config.js). */
+const PAGES = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   { path: '/experiences', priority: '0.9', changefreq: 'weekly' },
-  { path: '/book-now', priority: '0.9', changefreq: 'weekly' },
-  { path: '/media', priority: '0.8', changefreq: 'weekly' },
+  { path: '/book-now', priority: '0.9', changefreq: 'daily' },
+  { path: '/media', priority: '0.8', changefreq: 'monthly' },
+  { path: '/blog', priority: '0.7', changefreq: 'weekly' },
   { path: '/privacy', priority: '0.3', changefreq: 'yearly' },
   { path: '/terms', priority: '0.3', changefreq: 'yearly' },
 ];
 
-function generateSitemapXml(lastmod = new Date().toISOString().split('T')[0]) {
-  const urls = SITEMAP_PAGES.map(
-    ({ path: pagePath, priority, changefreq }) => `  <url>
-    <loc>${SITE_URL}${pagePath === '/' ? '' : pagePath}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
-  </url>`
-  ).join('\n');
+/** When this build was made: the last time any page changed. */
+const BUILT = new Date().toISOString().split('T')[0];
 
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls}
-</urlset>`;
+function url(loc: string, lastmod: string, changefreq: string, priority: string) {
+  return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
 }
 
 export default function handler(_req: NextApiRequest, res: NextApiResponse) {
-  res.setHeader('Content-Type', 'application/xml');
-  res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=86400');
-
-  const sitemap = generateSitemapXml();
-
-  try {
-    fs.writeFileSync(path.join(process.cwd(), 'public', 'sitemap.xml'), sitemap);
-  } catch (error) {
-    console.error('Error writing sitemap file:', error);
-  }
-
-  res.status(200).send(sitemap);
+  const urls = [
+    ...PAGES.map((p) => url(`${SITE_URL}${p.path === '/' ? '' : p.path}`, BUILT, p.changefreq, p.priority)),
+    ...blogPosts.map((post) => url(`${SITE_URL}/blog/${post.slug}`, post.publishedAt, 'monthly', '0.6')),
+  ];
+  res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400');
+  res.status(200).send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>`);
 }

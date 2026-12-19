@@ -436,7 +436,6 @@ export default function Media() {
         title="Media, Gallery &amp; FAQs"
         description="Photo gallery, facility videos, and FAQs for The Reel Room—private screening room and production studio rental in Mount Pleasant, Vancouver, BC."
         canonical={`${SITE_URL}/media`}
-        ogImage={optimizedPhotoSrc('DSC03113-Enhanced-NR', 1920)}
         keywords="Reel Room gallery, Vancouver studio photos, private cinema FAQ, DCP screening Vancouver, production studio Mount Pleasant"
         structuredData={[
           buildWebPageSchema({

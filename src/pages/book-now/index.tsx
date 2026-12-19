@@ -25,7 +25,6 @@ export default function BookNow() {
         title="Book Now"
         description="Book The Reel Room for private screening room and production studio rental in Mount Pleasant, Vancouver—premieres, DCP screenings, shoots, and corporate productions."
         canonical={`${SITE_URL}/book-now`}
-        ogImage="/photos/optimized/DSC03264-Enhanced-NR-1280.jpg"
         keywords="book Reel Room Vancouver, studio rental booking, private cinema reservation, DCP screening booking Mount Pleasant"
         structuredData={[
           buildWebPageSchema({
@@ -49,12 +48,6 @@ export default function BookNow() {
         ]}
       />
       <Head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-        <link rel="manifest" href="/site.webmanifest" />
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
       </Head>
 
