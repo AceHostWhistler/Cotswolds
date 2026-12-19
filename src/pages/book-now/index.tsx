@@ -63,19 +63,21 @@ export default function BookNow() {
 
         <main>
           {/* Hero Section */}
-          <div className="relative h-[300px] sm:h-[400px]">
+          <div className="relative h-[34rem] sm:h-[32rem] lg:h-[36rem] overflow-hidden">
             <ResponsivePhoto
               src="/photos/originals/homepage/DSC03264-Enhanced-NR.jpg"
               alt="Reel Room Booking"
               className="absolute inset-0 w-full h-full"
-              imgClassName="absolute inset-0 w-full h-full object-cover"
+              imgClassName="absolute inset-0 w-full h-full object-cover object-[50%_45%] sm:object-[center_30%]"
               loading="eager"
               fetchPriority="high"
               layout="hero"
             />
-            <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
-              <div className="text-center max-w-4xl px-4">
-                <h1 className="text-4xl font-light page-heading text-white mb-4">
+            <div className="hero-cover-fade absolute inset-0" aria-hidden="true" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/40 sm:bg-gradient-to-b sm:from-black/80 sm:via-black/35 sm:to-black/10 flex items-end sm:items-start justify-center pb-10 sm:pb-0 sm:pt-28">
+              <div className="text-center max-w-4xl px-4 hero-cover-text">
+                <span className="hero-cover-eyebrow">Live availability</span>
+                <h1 className="text-4xl md:text-6xl font-light page-heading text-white mb-4">
                   Book Now
                 </h1>
                 <p className="text-xl text-white mb-2">

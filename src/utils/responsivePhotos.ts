@@ -29,8 +29,15 @@ export function responsivePhotoSources(baseName: string) {
   };
 }
 
-export const DEFAULT_HERO_SIZES =
-  '(max-width: 799px) 100vw, (max-width: 1279px) 100vw, 1920px';
+/** Cover photos also have 2560 and 3200 versions, for large and Retina screens. */
+export const HERO_WIDTHS = [800, 1280, 1920, 2560, 3200] as const;
+
+export function heroSrcSet(baseName: string): string {
+  return HERO_WIDTHS.map((w) => `/photos/optimized/${baseName}-${w}.jpg ${w}w`).join(', ');
+}
+
+// Phones show a wide photo cropped into a tall band, so they need about twice the screen width.
+export const DEFAULT_HERO_SIZES = '(max-width: 799px) 200vw, 100vw';
 
 export const DEFAULT_CONTENT_SIZES =
   '(max-width: 768px) 100vw, (max-width: 1280px) 768px, 1280px';

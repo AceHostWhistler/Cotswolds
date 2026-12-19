@@ -3,6 +3,7 @@ import {
   DEFAULT_CONTENT_SIZES,
   DEFAULT_GALLERY_SIZES,
   DEFAULT_HERO_SIZES,
+  heroSrcSet,
   isLocalHomepagePhoto,
   photoBaseNameFromPath,
   responsivePhotoSources,
@@ -83,6 +84,27 @@ export default function ResponsivePhoto({
   const sources = responsivePhotoSources(baseName);
   const resolvedSizes = sizes ?? getDefaultSizes(layout);
   const imgSrc = layout === 'hero' ? sources.desktop : sources.fallback;
+
+  if (layout === 'hero') {
+    return (
+      <picture className={className}>
+        <img
+          ref={imgRef}
+          src={imgSrc}
+          srcSet={heroSrcSet(baseName)}
+          sizes={resolvedSizes}
+          alt={alt}
+          className={imgClassName}
+          loading={loading}
+          fetchPriority={fetchPriority}
+          decoding={decoding}
+          style={style}
+          onLoad={onLoad}
+          onError={onError}
+        />
+      </picture>
+    );
+  }
 
   return (
     <picture className={className}>

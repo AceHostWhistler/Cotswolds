@@ -101,22 +101,24 @@ export default function Experiences() {
       
       <main className="pt-20 pb-20 md:pb-0">
         {/* Hero Section */}
-        <div className="relative h-[34rem] overflow-hidden">
+        <div className="relative h-[30rem] sm:h-[34rem] lg:h-[38rem] overflow-hidden">
           <div className="absolute inset-0">
             <ResponsivePhoto
               src="/photos/originals/homepage/DSC03081-Enhanced-NR.jpg"
               alt="The Reel Room studio use and pricing"
               className="absolute inset-0 w-full h-full"
-              imgClassName="w-full h-full object-cover object-[center_58%]"
+              imgClassName="w-full h-full object-cover object-[62%_62%] sm:object-[center_60%]"
               loading="eager"
               fetchPriority="high"
               layout="hero"
             />
           </div>
-          <div className="absolute inset-0 bg-black bg-opacity-50">
+          <div className="hero-cover-fade absolute inset-0" aria-hidden="true" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/65 to-black/40 sm:from-black/80 sm:via-black/45 sm:to-black/10">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
-              <div className="text-white max-w-2xl">
-                <h1 className="text-4xl md:text-5xl font-light page-heading mb-4">Studio Use &amp; Pricing</h1>
+              <div className="text-white max-w-2xl hero-cover-text">
+                <span className="hero-cover-eyebrow">Rates &amp; rental types</span>
+                <h1 className="text-4xl md:text-6xl font-light page-heading mb-4">Studio Use &amp; Pricing</h1>
                 <p className="text-xl mb-2 section-tagline section-tagline--light">
                   Customize your studio rental for screenings, shoots, and productions.
                 </p>

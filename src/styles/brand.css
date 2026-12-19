@@ -876,3 +876,13 @@ footer li > a[href]:hover { color: var(--color-gold) !important; }
 .hero-eyebrow { display: inline-flex; align-items: center; gap: 0.9rem; padding: 0.45rem 1.1rem; border-radius: 999px; background: rgba(0, 0, 0, 0.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: var(--color-cream); }
 .hero-eyebrow::before, .hero-eyebrow::after { content: ''; width: 36px; height: 1px; background: var(--color-gold); }
 .hero-scrim { background: radial-gradient(ellipse 50% 38% at 50% 58%, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.3) 55%, transparent 80%); }
+
+/* Inner-page cover photos */
+.hero-cover-fade { background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 35%); z-index: 1; pointer-events: none; }
+.hero-cover-text { position: relative; z-index: 2; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45); }
+.hero-cover-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;
+  font-family: var(--font-body); font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--color-gold);
+}
+.hero-cover-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--color-gold); }
+.text-center > .hero-cover-eyebrow::after { content: ''; width: 32px; height: 1px; background: var(--color-gold); }
