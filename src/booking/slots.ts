@@ -28,8 +28,8 @@ export const NO_EXTRAS: Extras = { extraHours: 0, setup: false, dcp: false, phot
 /** A time range in milliseconds since the epoch, end exclusive. */
 export type Interval = { start: number; end: number };
 
-/** amount is negative for discounts. note replaces the price when amount is 0. */
-export type QuoteLine = { key: string; label: string; amount: number; note?: string };
+/** amount is negative for discounts. note replaces the price when amount is 0. taxable false = no GST. */
+export type QuoteLine = { key: string; label: string; amount: number; note?: string; taxable?: boolean };
 
 export type Quote = {
   date: string;
@@ -91,6 +91,30 @@ export function normalizeExtras(raw: Partial<Extras> | undefined): Extras {
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
+/** Round to the nearest whole number, halves to even (how Square rounds tax). */
+function roundHalfEven(x: number) {
+  const f = Math.floor(x);
+  const d = x - f;
+  if (Math.abs(d - 0.5) < 1e-9) return f % 2 === 0 ? f : f + 1;
+  return Math.round(x);
+}
+
+/**
+ * GST the way Square works it out when tax is applied per line (orders with untaxed bar
+ * credit): each taxable line after its discount, rounded on its own. Discounts sit on the
+ * rental line.
+ */
+function perLineGst(lines: QuoteLine[]) {
+  const discount = lines.filter((l) => l.amount < 0).reduce((s, l) => s + l.amount, 0);
+  let cents = 0;
+  for (const l of lines) {
+    if (l.amount <= 0 || l.taxable === false) continue;
+    const net = Math.round((l.amount + (l.key === 'rental' ? discount : 0)) * 100);
+    cents += roundHalfEven((net * GST_PERCENT) / 100);
+  }
+  return cents / 100;
+}
+
 /** Price and times for a start. Returns null if the start time is not one we offer. */
 export function quote(date: string, time: string, extrasIn: Partial<Extras>): Quote | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
@@ -132,10 +156,10 @@ export function quote(date: string, time: string, extrasIn: Partial<Extras>): Qu
   }
   if (tier) {
     lines.push({
-      key: 'minSpend',
-      label: `Minimum bar spend $${tier.spend.toLocaleString('en-CA')} · includes ${champagneText(tier.champagne)}`,
-      amount: 0,
-      note: 'At event',
+      key: 'barCredit',
+      label: `Minimum bar spend, prepaid as bar credit · includes ${champagneText(tier.champagne)} (no GST)`,
+      amount: tier.spend,
+      taxable: false,
     });
   }
   if (extras.setup) {
@@ -143,7 +167,7 @@ export function quote(date: string, time: string, extrasIn: Partial<Extras>): Qu
   }
 
   const subtotal = round2(lines.reduce((s, l) => s + l.amount, 0));
-  const gst = round2((subtotal * GST_PERCENT) / 100);
+  const gst = lines.some((l) => l.taxable === false) ? perLineGst(lines) : round2((subtotal * GST_PERCENT) / 100);
   const start = zonedTimeToUtc(date, time);
   const end = new Date(start.getTime() + hours * 3600_000);
   const blockStart = new Date(start.getTime() - (extras.setup ? ADDONS.setupMinutes * 60_000 : 0));

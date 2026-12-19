@@ -9,7 +9,7 @@ const TermsOfService = () => {
     <>
       <SEO
         title="Terms of Service"
-        description="Venue rental terms for The Reel Room Vancouver: booking, payment, food and beverage, minimum spend, A/V, venue rules, cancellation and insurance."
+        description="Venue rental terms for The Reel Room Vancouver: booking, payment, food and beverage, A/V, venue rules, cancellation and insurance."
         canonical={`${SITE_URL}/terms`}
       />
 
@@ -111,7 +111,7 @@ const TermsOfService = () => {
 
               <section className="mb-10">
                 <h2 className="text-2xl font-medium mb-4 text-gray-900">
-                  2. Food, Beverage &amp; Minimum Spend
+                  2. Food &amp; Beverage
                 </h2>
                 <ol className="list-[lower-alpha] pl-6 mb-6 space-y-3 text-gray-600">
                   <li>
@@ -124,26 +124,6 @@ const TermsOfService = () => {
                     <strong>Staffing Requirements:</strong> For liability and guest
                     safety, a minimum of one (1) bartender and one (1) on-site
                     venue manager is required for all events.
-                  </li>
-                  <li>
-                    <strong>Optional Minimum Spend Discount:</strong> If the Renter
-                    commits to and achieves a minimum bar spend, the Venue Owner
-                    will apply a discount to the base Venue Rental Fee and provide
-                    complimentary champagne:
-                    <ul className="list-disc pl-6 mt-2 space-y-1">
-                      <li>
-                        $3,500.00 CAD or more: 10% discount and one (1)
-                        complimentary 1.5L bottle of champagne.
-                      </li>
-                      <li>
-                        $5,000.00 CAD or more: 15% discount and one (1)
-                        complimentary 1.5L bottle of champagne.
-                      </li>
-                      <li>
-                        $7,500.00 CAD or more: 20% discount and two (2)
-                        complimentary 1.5L bottles of champagne.
-                      </li>
-                    </ul>
                   </li>
                 </ol>
                 <div className="border-l-4 border-gray-900 bg-gray-50 px-5 py-4 text-gray-700">

@@ -105,7 +105,7 @@ export function buildAgreement(q: Quote, extras: Extras, renter: Renter = {}): A
   if (tier) {
     food.push({
       title: 'Minimum Spend Discount',
-      text: `The Renter commits to and will achieve a minimum bar spend of ${money(tier.spend)} CAD, billed at the event. On that basis the Venue Owner applies a ${
+      text: `The Renter has prepaid a minimum bar spend of ${money(tier.spend)} CAD with this booking, held as bar credit for the event. On that basis the Venue Owner applies a ${
         tier.discountPercent
       }% discount to the base Venue Rental Fee (${money(discount)}, already deducted from this booking) and will provide ${champagneText(
         tier.champagne
@@ -133,7 +133,7 @@ export function buildAgreement(q: Quote, extras: Extras, renter: Renter = {}): A
     sections: [
       { heading: '1. Venue Details & Booking Security', items: venue },
       {
-        heading: '2. Food, Beverage & Minimum Spend',
+        heading: tier ? '2. Food, Beverage & Minimum Spend' : '2. Food & Beverage',
         items: food,
         notice: {
           title: 'Notice on Alcohol & Drugs',

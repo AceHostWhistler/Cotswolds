@@ -48,9 +48,10 @@ export const ADDONS = {
 };
 
 /**
- * Optional minimum bar spend. The guest commits to spending at least this much at the bar
- * (billed at the event, not online) and gets a discount on the venue fee (the rental block
- * plus extra hours) and champagne at the event.
+ * Minimum bar spend packages, offered only through the private booking link
+ * (/private-booking/<MIN_SPEND_LINK_KEY>), never on the public site. The guest prepays the
+ * bar spend with the booking as bar credit (no GST added here; drinks are taxed on the bar
+ * tab), and gets a discount on the venue fee (rental block plus extra hours) and champagne.
  */
 export const MIN_SPEND_TIERS = [
   { spend: 3500, discountPercent: 10, champagne: 1 },

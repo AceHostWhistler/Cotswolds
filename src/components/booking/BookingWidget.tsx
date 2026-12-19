@@ -28,7 +28,8 @@ function monthEnd(first: string) {
   return addDays(shiftMonth(first, 1), -1);
 }
 
-export default function BookingWidget() {
+/** offerKey: set only on the private booking link; shows the minimum bar spend packages. */
+export default function BookingWidget({ offerKey }: { offerKey?: string } = {}) {
   const [month, setMonth] = useState<string | null>(null);
   const [avail, setAvail] = useState<Availability | null>(null);
   const [loading, setLoading] = useState(true);
@@ -148,6 +149,7 @@ export default function BookingWidget() {
           time: q.time,
           extras,
           expectedTotal: q.total,
+          offerKey,
           sourceId: token,
           verificationToken,
           acceptedTerms: true,
@@ -377,12 +379,13 @@ export default function BookingWidget() {
                     ))}
                   </div>
                 </div>
+                {offerKey && (
                 <div className={`rr-addon rr-addon--wide${extras.minSpend ? ' is-on' : ''}`}>
                   <Wine size={20} className="rr-addon__icon" />
                   <div className="rr-addon__text">
-                    <div className="rr-addon__name">Optional minimum bar spend</div>
+                    <div className="rr-addon__name">Minimum bar spend package</div>
                     <div className="rr-addon__desc">
-                      Commit to a minimum bar spend (billed at your event) and save on the venue fee.
+                      Prepay your bar spend now as bar credit for your event, and save on the venue fee.
                     </div>
                     <ul className="rr-tiers">
                       {MIN_SPEND_TIERS.map((t) => (
@@ -408,6 +411,7 @@ export default function BookingWidget() {
                     ))}
                   </div>
                 </div>
+                )}
               </div>
             </>
           ) : (

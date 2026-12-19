@@ -88,9 +88,11 @@ export async function createOrder(q: Quote, guest: Guest, extras: { setup: boole
     extras.setup ? 'setup' : '',
     extras.dcp ? 'DCP' : '',
     extras.photoBooth ? `photo booth ${extras.photoBooth}h` : '',
-    extras.minSpend ? `min bar spend $${extras.minSpend}` : '',
+    extras.minSpend ? `prepaid bar credit $${extras.minSpend} (private link)` : '',
   ].filter(Boolean);
   const discounts = q.lines.filter((l) => l.amount < 0);
+  // Bar credit carries no GST, so tax and discount are applied per line instead of to the whole order.
+  const perLine = q.lines.some((l) => l.taxable === false);
   const { order } = await square<{ order: SquareOrder }>('POST', '/v2/orders', {
     idempotency_key: randomUUID(),
     order: {
@@ -114,6 +116,8 @@ export async function createOrder(q: Quote, guest: Guest, extras: { setup: boole
           name: l.label.slice(0, 500),
           quantity: '1',
           base_price_money: { amount: cents(l.amount), currency: CURRENCY },
+          ...(perLine && l.taxable !== false ? { applied_taxes: [{ tax_uid: 'gst' }] } : {}),
+          ...(perLine && l.key === 'rental' && discounts.length ? { applied_discounts: discounts.map((d) => ({ discount_uid: d.key })) } : {}),
         })),
       ...(discounts.length
         ? {
@@ -122,11 +126,11 @@ export async function createOrder(q: Quote, guest: Guest, extras: { setup: boole
               name: l.label.slice(0, 255),
               type: 'FIXED_AMOUNT',
               amount_money: { amount: cents(-l.amount), currency: CURRENCY },
-              scope: 'ORDER',
+              scope: perLine ? 'LINE_ITEM' : 'ORDER',
             })),
           }
         : {}),
-      taxes: [{ uid: 'gst', name: 'GST', percentage: String(GST_PERCENT), scope: 'ORDER', type: 'ADDITIVE' }],
+      taxes: [{ uid: 'gst', name: 'GST', percentage: String(GST_PERCENT), scope: perLine ? 'LINE_ITEM' : 'ORDER', type: 'ADDITIVE' }],
     },
   });
   return order;

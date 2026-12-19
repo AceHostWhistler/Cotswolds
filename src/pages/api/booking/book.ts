@@ -16,6 +16,7 @@ import {
   type Guest,
 } from '@/booking/server/square';
 import { sendBookingEmails } from '@/booking/server/email';
+import { offerKeyValid } from '@/booking/server/offer';
 
 /**
  * POST /api/booking/book
@@ -45,6 +46,7 @@ const Body = z.object({
     notes: z.string().trim().max(2000).optional(),
   }),
   acceptedTerms: z.literal(true),
+  offerKey: z.string().max(200).optional(),
 });
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -56,6 +58,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const body = parsed.data;
   const guest = body.guest as Guest;
   const extras = normalizeExtras(body.extras);
+  if (extras.minSpend && !offerKeyValid(body.offerKey)) {
+    return res.status(400).json({ error: 'Minimum spend packages are only available through a private booking link.' });
+  }
   const q = quote(body.date, body.time, extras);
   if (!q) return res.status(400).json({ error: 'That start time is not available.' });
   if (Math.abs(q.total - body.expectedTotal) > 0.005) {

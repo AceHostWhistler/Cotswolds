@@ -62,6 +62,13 @@ const nextConfig = {
       },
       {
         // Never cache API responses, errors included.
+        source: '/private-booking/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'private, no-store' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        ],
+      },
+      {
         source: '/api/:path*',
         headers: [{ key: 'Cache-Control', value: 'no-store' }],
       },
