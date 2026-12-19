@@ -55,7 +55,7 @@ export default function Experiences() {
             offers: [
               {
                 name: '4-hour rental, weekday morning',
-                description: 'Private screen room rental including on-site manager and cleaning. Weekday evenings $2,200, weekend mornings $2,350, weekend evenings $2,850.',
+                description: 'Private screen room rental including on-site manager and cleaning. Weekday evenings $2,350, weekend mornings $2,200, weekend evenings $2,850.',
                 price: '2000',
               },
               {
@@ -152,8 +152,8 @@ export default function Experiences() {
               <div className="pricing-showcase__breakdown">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 max-w-lg mx-auto text-left">
                   <p className="flex justify-between gap-4"><span>Weekday morning/lunch</span><span>$2,000</span></p>
-                  <p className="flex justify-between gap-4"><span>Weekday evening</span><span>$2,200</span></p>
-                  <p className="flex justify-between gap-4"><span>Weekend morning/lunch</span><span>$2,350</span></p>
+                  <p className="flex justify-between gap-4"><span>Weekday evening</span><span>$2,350</span></p>
+                  <p className="flex justify-between gap-4"><span>Weekend morning/lunch</span><span>$2,200</span></p>
                   <p className="flex justify-between gap-4"><span>Weekend evening</span><span>$2,850</span></p>
                 </div>
                 <p className="mt-3 text-center">Weekend = Friday, Saturday &amp; holidays. Morning starts 7 am–12 pm, evening starts 5–8:30 pm.</p>

@@ -18,8 +18,8 @@ export type Period = 'morning' | 'evening';
 export type DayType = 'weekday' | 'weekend';
 
 export const RATES: Record<DayType, Record<Period, number>> = {
-  weekday: { morning: 2000, evening: 2200 },
-  weekend: { morning: 2350, evening: 2850 },
+  weekday: { morning: 2000, evening: 2350 },
+  weekend: { morning: 2200, evening: 2850 },
 };
 
 /** Start times offered, every 30 minutes, in Vancouver time ("HH:MM", inclusive). */
