@@ -9,7 +9,7 @@ const TermsOfService = () => {
     <>
       <SEO
         title="Terms of Service"
-        description="Terms of service for The Reel Room Vancouver private screening room and production studio rental."
+        description="Venue rental terms for The Reel Room Vancouver: booking, payment, food and beverage, minimum spend, A/V, venue rules, cancellation and insurance."
         canonical={`${SITE_URL}/terms`}
       />
 
@@ -50,226 +50,199 @@ const TermsOfService = () => {
 
               <section className="mb-10">
                 <h2 className="text-2xl font-medium mb-4 text-gray-900">
-                  Use of Services
+                  Rental Agreement
                 </h2>
                 <p>
-                  The Reel Room provides a private screening room and production studio
-                  for rent in Vancouver, BC. Our services include:
+                  Every rental is a Venue Rental Agreement between THE REEL ROOM
+                  PRIVATE CINEMA INC. (the &quot;Venue Owner&quot;) and the renter
+                  (the &quot;Renter&quot;) for the premises at 120 W 8th Ave,
+                  Vancouver, BC. The terms below apply to every booking, including
+                  bookings made online.
                 </p>
                 <ul className="list-disc pl-6 mb-6 space-y-2 text-gray-600">
-                  <li>Private cinema and studio rental booking inquiries</li>
                   <li>
-                    Information about facility specifications, availability, and
-                    pricing
+                    <strong>Rental period:</strong> a 4-hour block at the date and
+                    time booked.
                   </li>
                   <li>
-                    Communication channels between clients and our booking team
+                    <strong>Setup / early entry:</strong> 30-minute early access
+                    before the start time for event setup and decor.
                   </li>
                   <li>
-                    Informational content about The Reel Room facility and rental
-                    options
-                  </li>
-                  <li>On-site coordination for screenings and productions</li>
-                </ul>
-              </section>
-
-              <section className="mb-10">
-                <h2 className="text-2xl font-medium mb-4 text-gray-900">
-                  Eligibility
-                </h2>
-                <p>
-                  You must be at least 18 years old and able to form legally
-                  binding contracts to use our services. By using our services,
-                  you represent and warrant that you meet these requirements.
-                </p>
-              </section>
-
-              <section className="mb-10">
-                <h2 className="text-2xl font-medium mb-4 text-gray-900">
-                  Account Registration
-                </h2>
-                <p>
-                  Some features of our services may require you to register an
-                  account. When you register, you agree to provide accurate,
-                  current, and complete information and to update such
-                  information to keep it accurate, current, and complete.
-                </p>
-                <p>
-                  You are responsible for safeguarding your account password and
-                  for all activities that occur under your account. You agree to
-                  notify us immediately of any unauthorized use of your account.
-                </p>
-              </section>
-
-              <section className="mb-10">
-                <h2 className="text-2xl font-medium mb-4 text-gray-900">
-                  Booking and Payments
-                </h2>
-                <p>
-                  All studio rental bookings are subject to availability and
-                  confirmation. Prices are as quoted on our website or as
-                  otherwise communicated to you.
-                </p>
-                <p>
-                  A deposit is required to confirm your booking, with the
-                  balance due before your session date as specified in your
-                  rental agreement. Payment terms will be detailed in your booking
-                  confirmation.
-                </p>
-                <p>
-                  Cancellation policies vary depending on the booking type and
-                  session length. Specific cancellation terms will be provided in
-                  your rental agreement.
-                </p>
-              </section>
-
-              <section className="mb-10">
-                <h2 className="text-2xl font-medium mb-4 text-gray-900">
-                  Code of Conduct
-                </h2>
-                <p>When using our services, you agree not to:</p>
-                <ul className="list-disc pl-6 mb-6 space-y-2 text-gray-600">
-                  <li>Violate any applicable laws or regulations</li>
-                  <li>Infringe upon the rights of others</li>
-                  <li>
-                    Use our services for any illegal or unauthorized purpose
-                  </li>
-                  <li>Interfere with or disrupt our services or servers</li>
-                  <li>
-                    Attempt to gain unauthorized access to any part of our
-                    services
-                  </li>
-                  <li>
-                    Engage in any activity that could damage, disable, or impair
-                    our services
+                    <strong>Capacity limit:</strong> the theatre seats 40; maximum
+                    total venue capacity is limited to 75 guests.
                   </li>
                 </ul>
               </section>
 
               <section className="mb-10">
                 <h2 className="text-2xl font-medium mb-4 text-gray-900">
-                  Studio Rules and Regulations
+                  1. Venue Details &amp; Booking Security
                 </h2>
-                <p>
-                  When using The Reel Room facility, you agree to:
-                </p>
-                <ul className="list-disc pl-6 mb-6 space-y-2 text-gray-600">
-                  <li>Respect the facility, equipment, and furnishings</li>
+                <ol className="list-[lower-alpha] pl-6 mb-6 space-y-3 text-gray-600">
                   <li>
-                    Comply with guest or crew limits specified for your booking
+                    <strong>Full Venue Fee Required:</strong> The Venue Owner
+                    requires the full venue fee to be paid immediately in order to
+                    secure the date and time. Food &amp; beverage payment will be
+                    arranged at a later date under a separate agreement with our
+                    catering partner.
                   </li>
                   <li>
-                    Follow all studio rules provided before or during your session
+                    <strong>Rental Rates &amp; Coverage:</strong> The venue fee
+                    quoted at booking (plus applicable taxes) covers the exclusive
+                    use of the theatre, main bar/lounge area, secondary 3rd floor
+                    lounge, dedicated equipment/projector operator fee, and
+                    standard post-event cleaning fee (valued at $250).
                   </li>
-                  <li>Report any damages or equipment issues promptly</li>
-                  <li>Be considerate of neighbouring tenants and the building</li>
                   <li>
-                    Leave the studio in a reasonable condition upon departure
+                    <strong>Overtime Charges:</strong> Delivery, setup, event
+                    execution, clean-up, and load-out must occur strictly within
+                    the agreed timeframe. Additional hours beyond the end of the
+                    booked rental period will be billed at $400/hour.
                   </li>
-                </ul>
-                <p>
-                  Additional session-specific rules may apply and will be
-                  communicated to you before your booking.
-                </p>
+                  <li>
+                    <strong>Payment Processing Fees:</strong> The Venue Owner is
+                    not responsible for any transaction, processing, credit card,
+                    wire, or currency conversion fees incurred during payment
+                    processing.
+                  </li>
+                </ol>
               </section>
 
               <section className="mb-10">
                 <h2 className="text-2xl font-medium mb-4 text-gray-900">
-                  Intellectual Property
+                  2. Food, Beverage &amp; Minimum Spend
                 </h2>
-                <p>
-                  All content on our website, including text, graphics, logos,
-                  images, audio, video, and software, is the property of The Reel Room
-                  or its content suppliers and is protected by international
-                  copyright laws.
-                </p>
-                <p>
-                  You may not reproduce, modify, distribute, display, perform,
-                  or otherwise use any of the content without our prior written
-                  permission.
-                </p>
+                <ol className="list-[lower-alpha] pl-6 mb-6 space-y-3 text-gray-600">
+                  <li>
+                    <strong>In-House Catering Exclusive:</strong> No outside food
+                    or alcohol is permitted in the venue. All food and beverages
+                    must be provided through our licensed catering partner
+                    (coordinated with our Director of Food &amp; Beverage).
+                  </li>
+                  <li>
+                    <strong>Staffing Requirements:</strong> For liability and guest
+                    safety, a minimum of one (1) bartender and one (1) on-site
+                    venue manager is required for all events.
+                  </li>
+                  <li>
+                    <strong>Optional Minimum Spend Discount:</strong> If the Renter
+                    commits to and achieves a minimum bar spend, the Venue Owner
+                    will apply a discount to the base Venue Rental Fee and provide
+                    complimentary champagne:
+                    <ul className="list-disc pl-6 mt-2 space-y-1">
+                      <li>
+                        $3,500.00 CAD or more: 10% discount and one (1)
+                        complimentary 1.5L bottle of champagne.
+                      </li>
+                      <li>
+                        $5,000.00 CAD or more: 15% discount and one (1)
+                        complimentary 1.5L bottle of champagne.
+                      </li>
+                      <li>
+                        $7,500.00 CAD or more: 20% discount and two (2)
+                        complimentary 1.5L bottles of champagne.
+                      </li>
+                    </ul>
+                  </li>
+                </ol>
+                <div className="border-l-4 border-gray-900 bg-gray-50 px-5 py-4 text-gray-700">
+                  <strong>Notice on Alcohol &amp; Drugs:</strong> No illegal drugs
+                  or unapproved personal alcohol consumption are permitted on the
+                  premises at any time. Inside smoking or vaping incurs an
+                  immediate $2,000 fine.
+                </div>
               </section>
 
               <section className="mb-10">
                 <h2 className="text-2xl font-medium mb-4 text-gray-900">
-                  Disclaimer of Warranties
+                  3. Audio / Visual &amp; Projection Protocol
                 </h2>
-                <p>
-                  Our services are provided on an &quot;as is&quot; and &quot;as
-                  available&quot; basis. The Reel Room makes no representations or
-                  warranties of any kind, express or implied, regarding the
-                  operation of our services or the information, content,
-                  materials, or products included on our website.
-                </p>
-                <p>
-                  To the full extent permissible by applicable law, The Reel Room
-                  disclaims all warranties, express or implied, including but
-                  not limited to, implied warranties of merchantability and
-                  fitness for a particular purpose.
-                </p>
+                <ol className="list-[lower-alpha] pl-6 mb-6 space-y-3 text-gray-600">
+                  <li>
+                    The Venue Owner or designated team member will operate all
+                    visual/audio machinery and projection systems during the
+                    rental period.
+                  </li>
+                  <li>
+                    <strong>Screen Testing Requirement:</strong> The Renter must
+                    disclose what they intend to project onto the screen at least
+                    48 hours prior to the event (72 hours for Apple TV streaming
+                    apps) to facilitate screen testing.
+                  </li>
+                  <li>
+                    Visual material should be emailed to{" "}
+                    <a href="mailto:info@reelroom.ca">info@reelroom.ca</a> in MP4
+                    or PDF format.
+                  </li>
+                  <li>
+                    Any special Digital Cinema Package (DCP) conversions or paid
+                    live event/movie streaming platform fees will be charged as an
+                    additional fee.
+                  </li>
+                </ol>
               </section>
 
               <section className="mb-10">
                 <h2 className="text-2xl font-medium mb-4 text-gray-900">
-                  Limitation of Liability
+                  4. Safety, Decor &amp; Venue Rules
                 </h2>
-                <p>
-                  The Reel Room will not be liable for any damages of any kind arising
-                  from the use of our services, including but not limited to
-                  direct, indirect, incidental, punitive, and consequential
-                  damages.
-                </p>
+                <ol className="list-[lower-alpha] pl-6 mb-6 space-y-3 text-gray-600">
+                  <li>
+                    <strong>Decor Restrictions:</strong> Only non-residue sticky
+                    tack or masking tape is permitted on walls. Nails, staples, or
+                    fasteners causing wall damage are prohibited; the Renter is
+                    responsible for any repair costs.
+                  </li>
+                  <li>
+                    <strong>Guest Access:</strong> Guests and staff are allowed in
+                    the lounge and theatre space. Guests are not permitted in
+                    restricted building areas unless escorted by a staff member.
+                  </li>
+                  <li>
+                    <strong>Safety &amp; Security:</strong> The Renter is
+                    responsible for taking reasonable steps regarding the safety
+                    and security of its attendees during the event. Security
+                    cameras are operational on-site for property security.
+                  </li>
+                  <li>
+                    <strong>Damage Responsibility:</strong> The Renter assumes
+                    financial liability for loss, theft, property damage, or
+                    required deep cleaning caused directly by the Renter, its
+                    employees, or its event guests, excluding reasonable wear and
+                    tear. The Renter agrees to repair or replace any such damaged
+                    items at its expense.
+                  </li>
+                </ol>
               </section>
 
               <section className="mb-10">
                 <h2 className="text-2xl font-medium mb-4 text-gray-900">
-                  Indemnification
+                  5. Legal Terms, Cancellation &amp; Insurance
                 </h2>
-                <p>
-                  You agree to indemnify, defend, and hold harmless The Reel Room, its
-                  officers, directors, employees, agents, and suppliers from and
-                  against all losses, expenses, damages, and costs, including
-                  reasonable attorneys' fees, resulting from any violation
-                  of these Terms or any activity related to your account.
-                </p>
-              </section>
-
-              <section className="mb-10">
-                <h2 className="text-2xl font-medium mb-4 text-gray-900">
-                  Termination
-                </h2>
-                <p>
-                  We may terminate or suspend your access to our services
-                  immediately, without prior notice or liability, for any
-                  reason, including without limitation if you breach these
-                  Terms.
-                </p>
-              </section>
-
-              <section className="mb-10">
-                <h2 className="text-2xl font-medium mb-4 text-gray-900">
-                  Governing Law
-                </h2>
-                <p>
-                  These Terms shall be governed by and construed in accordance
-                  with the laws of British Columbia, Canada, without regard to
-                  its conflict of law provisions.
-                </p>
-              </section>
-
-              <section className="mb-10">
-                <h2 className="text-2xl font-medium mb-4 text-gray-900">
-                  Changes to Terms
-                </h2>
-                <p>
-                  We reserve the right to modify or replace these Terms at any
-                  time. If a revision is material, we will provide at least 30
-                  days' notice prior to any new terms taking effect.
-                </p>
-                <p>
-                  Your continued use of our services after any changes to these
-                  Terms constitutes your acceptance of such changes.
-                </p>
+                <ol className="list-[lower-alpha] pl-6 mb-6 space-y-3 text-gray-600">
+                  <li>
+                    <strong>Cancellation &amp; Rescheduling:</strong> Event dates
+                    are non-refundable but may be amended subject to mutual written
+                    agreement and venue availability.
+                  </li>
+                  <li>
+                    <strong>Liability &amp; Insurance:</strong> Except to the
+                    extent caused by the negligence or willful misconduct of the
+                    Venue Owner, its staff, or defects in its equipment or
+                    premises, the Venue Owner is not responsible for general
+                    liability, injury, or loss of personal property related to
+                    events hosted at the venue. Venue Owner remains responsible for
+                    injury, loss, or damage caused by its own staff, equipment, or
+                    premises. Renters are encouraged to maintain independent event
+                    insurance.
+                  </li>
+                  <li>
+                    <strong>Governing Law:</strong> This Agreement shall be
+                    governed by and construed in accordance with the laws of the
+                    Province of British Columbia, Canada.
+                  </li>
+                </ol>
               </section>
 
               <section className="mb-10">
@@ -281,11 +254,11 @@ const TermsOfService = () => {
                   us:
                 </p>
                 <p className="mt-4">
-                  <strong>The Reel Room</strong>
+                  <strong>The Reel Room Private Cinema Inc.</strong>
                   <br />
                   Email: info@reelroom.ca
                   <br />
-                  Mount Pleasant, Vancouver, BC, Canada
+                  120 W 8th Ave, Vancouver, BC, Canada
                 </p>
               </section>
             </div>
