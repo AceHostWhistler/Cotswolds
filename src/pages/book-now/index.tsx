@@ -117,7 +117,7 @@ export default function BookNow() {
                   <div className="text-panel h-full">
                     <h3 className="text-xl font-light page-heading mb-3 text-gray-800">Questions? Email us</h3>
                     <p className="text-gray-700 mb-4">
-                      Email is best for inquiries—pricing questions, technical specs, custom requests, or if you&apos;re still planning your event. Send us a note and we&apos;ll reply with answers and next steps.
+                      Email is best for inquiries—pricing questions, technical specs, custom requests, or if you&apos;re still planning your booking. Send us a note and we&apos;ll reply with answers and next steps.
                     </p>
                     <p className="text-gray-700 mb-4">
                       <a href="mailto:info@reelroom.ca" className="text-brand-gold font-semibold hover:underline">info@reelroom.ca</a>
@@ -169,7 +169,7 @@ export default function BookNow() {
                       </div>
                       <div className="process-step">
                         <span className="process-step__num">3</span>
-                        <span className="process-step__text">We will help you with every step of the way before, during, and after your event</span>
+                        <span className="process-step__text">We will help you with every step of the way before, during, and after your booking</span>
                       </div>
                       <div className="process-step">
                         <span className="process-step__num">4</span>
@@ -233,7 +233,7 @@ export default function BookNow() {
                   />
                 </div>
                 <div className="p-6">
-                  <h3 className="text-2xl font-light page-heading mb-3">Production studio events: reference playback</h3>
+                  <h3 className="text-2xl font-light page-heading mb-3">Production studio use: reference playback</h3>
                   <p className="text-gray-600 mb-6">
                     Rent the screen room for client reviews, QC passes, and finishing playbacks with cinema-scale image and audio. Hospitality is scoped to your run-of-show for crew and approved attendees.
                   </p>

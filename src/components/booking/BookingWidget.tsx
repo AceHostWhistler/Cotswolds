@@ -5,14 +5,21 @@ import { ADDONS, BLOCK_HOURS, CONTACT_EMAIL, GST_PERCENT, MIN_SPEND_TIERS, Perio
 import { Extras, Interval, NO_EXTRAS, champagneText, money, quote, slotState, startTimes, dayTypeOf, datesBetween } from '@/booking/slots';
 import { addDays, formatClock, formatDateLong, formatMoment, formatTimeLabel, weekdayOf } from '@/booking/time';
 import { rateFor } from '@/booking/pricing';
-import { buildAgreement, VENUE_ADDRESS, VENUE_OWNER } from '@/booking/agreement';
+import { buildAgreement, STUDIO_ADDRESS, STUDIO_OWNER } from '@/booking/agreement';
 import { squareKeysPresent, useSquareCard } from './useSquareCard';
 
 type Availability = { from: string; to: string; range: { first: string; last: string }; busy: Interval[]; paymentsReady: boolean; calendarReady?: boolean };
 type Guest = { name: string; email: string; phone: string; company: string; eventType: string; headcount: string; notes: string };
 type Done = { orderId: string; receiptUrl?: string; start: string; end: string; total: number };
 
-const EVENT_TYPES = ['Film screening / premiere', 'Production / reference playback', 'Corporate event', 'Private celebration', 'Other'];
+const BOOKING_TYPES = [
+  'Film screening / premiere',
+  'Production / reference playback',
+  'Photo or video shoot',
+  'Corporate screening / presentation',
+  'Client review / approval',
+  'Other',
+];
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const PERIODS: Period[] = ['morning', 'evening'];
@@ -186,7 +193,7 @@ export default function BookingWidget({ offerKey }: { offerKey?: string } = {}) 
           {money(done.total)} paid · confirmation sent to {guest.email}
         </p>
         <p className="text-white/70 max-w-lg mx-auto mb-6">
-          We&apos;ll be in touch to introduce you to our catering and bar team and help plan the details of your event.
+          We&apos;ll be in touch to introduce you to our catering and bar team and help plan the details of your booking.
         </p>
         {done.receiptUrl && (
           <a href={done.receiptUrl} target="_blank" rel="noreferrer" className="rr-btn rr-btn--ghost">
@@ -385,12 +392,12 @@ export default function BookingWidget({ offerKey }: { offerKey?: string } = {}) 
                   <div className="rr-addon__text">
                     <div className="rr-addon__name">Minimum bar spend package</div>
                     <div className="rr-addon__desc">
-                      Prepay your bar spend now as bar credit for your event, and save on the venue fee.
+                      Prepay your bar spend now as bar credit for your booking, and save on the studio rental fee.
                     </div>
                     <ul className="rr-tiers">
                       {MIN_SPEND_TIERS.map((t) => (
                         <li key={t.spend}>
-                          <strong>{money(t.spend).replace('.00', '')}+</strong> · {t.discountPercent}% off the venue fee
+                          <strong>{money(t.spend).replace('.00', '')}+</strong> · {t.discountPercent}% off the studio rental fee
                           + {champagneText(t.champagne)}
                         </li>
                       ))}
@@ -426,10 +433,10 @@ export default function BookingWidget({ offerKey }: { offerKey?: string } = {}) 
                 <Field label="Email" type="email" value={guest.email} onChange={(v) => setGuest({ ...guest, email: v })} autoComplete="email" required />
                 <Field label="Phone" type="tel" value={guest.phone} onChange={(v) => setGuest({ ...guest, phone: v })} autoComplete="tel" required />
                 <label className="rr-field">
-                  <span>Type of event</span>
+                  <span>Type of booking</span>
                   <select value={guest.eventType} onChange={(e) => setGuest({ ...guest, eventType: e.target.value })} required>
                     <option value="">Select…</option>
-                    {EVENT_TYPES.map((t) => (
+                    {BOOKING_TYPES.map((t) => (
                       <option key={t}>{t}</option>
                     ))}
                   </select>
@@ -468,7 +475,7 @@ export default function BookingWidget({ offerKey }: { offerKey?: string } = {}) 
               <label className="rr-terms">
                 <input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} />
                 <span>
-                  I have read and agree to the Venue Rental Agreement above for this booking (also on our{' '}
+                  I have read and agree to the Studio Rental Agreement above for this booking (also on our{' '}
                   <Link href="/terms" target="_blank" className="underline">
                     terms page
                   </Link>
@@ -485,7 +492,7 @@ export default function BookingWidget({ offerKey }: { offerKey?: string } = {}) 
                   `Pay now & confirm your reservation${q ? ` · ${money(q.total)}` : ''}`
                 )}
               </button>
-              {!guestValid && <p className="text-xs text-white/50 mt-2 text-center">Fill in your name, email, phone, event type and headcount to continue.</p>}
+              {!guestValid && <p className="text-xs text-white/50 mt-2 text-center">Fill in your name, email, phone, booking type and headcount to continue.</p>}
             </form>
           )}
         </div>
@@ -600,12 +607,12 @@ function AgreementPanel({ agreement }: { agreement: ReturnType<typeof buildAgree
   return (
     <details className="rr-agreement" open>
       <summary>
-        <span>Your Venue Rental Agreement</span>
+        <span>Your Studio Rental Agreement</span>
         <span className="rr-agreement__hint">Filled in from your booking</span>
       </summary>
       <div className="rr-agreement__body">
         <p className="rr-agreement__owner">
-          {VENUE_OWNER} · {VENUE_ADDRESS}
+          {STUDIO_OWNER} · {STUDIO_ADDRESS}
         </p>
         <p>{agreement.intro}</p>
         <dl className="rr-agreement__details">

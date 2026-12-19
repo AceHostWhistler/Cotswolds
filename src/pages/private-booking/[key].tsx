@@ -27,14 +27,14 @@ export default function PrivateBooking({ offerKey }: { offerKey: string }) {
             <span className="hero-eyebrow">Private booking link</span>
             <h1 className="text-4xl sm:text-5xl font-light tracking-wide mt-5 mb-4">Bar packages</h1>
             <p className="text-white/75 font-light max-w-2xl mx-auto">
-              Book your date and prepay a minimum bar spend as bar credit for your event. Packages save on the venue fee
+              Book your date and prepay a minimum bar spend as bar credit for your booking. Packages save on the studio rental fee
               and include champagne:
             </p>
             <ul className="mt-6 grid gap-2 sm:grid-cols-3 text-sm text-white/80">
               {MIN_SPEND_TIERS.map((t) => (
                 <li key={t.spend} className="border border-white/15 rounded-xl px-4 py-3">
                   <span className="block text-lg text-[#ba9765]">${t.spend.toLocaleString('en-CA')} bar credit</span>
-                  {t.discountPercent}% off the venue fee + {champagneText(t.champagne)}
+                  {t.discountPercent}% off the studio rental fee + {champagneText(t.champagne)}
                 </li>
               ))}
             </ul>

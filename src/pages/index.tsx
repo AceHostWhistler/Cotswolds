@@ -280,7 +280,7 @@ export default function Home() {
                           <button 
                             onClick={() => {
                               const iframe = document.createElement('iframe');
-                              iframe.src = "https://player.vimeo.com/video/1027464900?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&autoplay=1";
+                              iframe.src = "https://player.vimeo.com/video/1027464900?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&autoplay=1";
                               iframe.allow = "autoplay; fullscreen; picture-in-picture";
                               iframe.style.position = "absolute";
                               iframe.style.top = "0";
@@ -428,7 +428,7 @@ export default function Home() {
                       </div>
                     </div>
                   </div>
-                  <h3 className="heading-font text-2xl font-light mt-8">Production studio events: reference playback</h3>
+                  <h3 className="heading-font text-2xl font-light mt-8">Production studio use: reference playback</h3>
                   <p className="body-font text-gray-300 max-w-md">
                     Rent the screen room for colour-critical reviews, client sign-offs, and alternate-cut playback with cinema-scale picture and sound—catering and bar follow your technical schedule.
                   </p>
@@ -446,7 +446,7 @@ export default function Home() {
                   <div className="rounded-md overflow-hidden border border-brand-gold">
                     <div style={{ padding: "56.25% 0 0 0", position: "relative" }}>
                       <iframe 
-                        src="https://player.vimeo.com/video/1027464900?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" 
+                        src="https://player.vimeo.com/video/1027464900?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" 
                         frameBorder="0" 
                         allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" 
                         style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
@@ -475,7 +475,7 @@ export default function Home() {
                       ></iframe>
                     </div>
                   </div>
-                  <h3 className="heading-font text-2xl font-light mt-8">Production studio events: reference playback</h3>
+                  <h3 className="heading-font text-2xl font-light mt-8">Production studio use: reference playback</h3>
                   <p className="body-font text-gray-300">
                     Use the room for finishing reviews, agency approvals, and technical playbacks with cinema-scale image and audio. Lighting, sound, and catering are configured around your rental block—built for crews that need a private screening facility, not open programming.
                   </p>

@@ -239,7 +239,7 @@ export default function Experiences() {
               </div>
             </div>
             
-            {/* Production studio events: reference playback */}
+            {/* Production studio use: reference playback */}
             <div className="mb-16">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-8">
                 <div className="relative h-96 rounded-lg overflow-hidden">
@@ -255,7 +255,7 @@ export default function Experiences() {
                 </div>
                 <div>
                   <span className="section-eyebrow">Finishing suite vibes</span>
-                  <h3 className="text-2xl font-light page-heading mb-4">Production studio events: reference playback</h3>
+                  <h3 className="text-2xl font-light page-heading mb-4">Production studio use: reference playback</h3>
                   <p className="text-gray-600 mb-6">
                     Rent the room for colour-critical reviews, client approvals, and finishing playbacks where picture and sound have to read true. Service style follows your technical brief—not a preset social package.
                   </p>

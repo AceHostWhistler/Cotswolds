@@ -1,4 +1,5 @@
 import { Html, Head, Main, NextScript } from "next/document";
+import { localBusinessSchema } from "@/utils/seo";
 
 export default function Document() {
   return (
@@ -195,75 +196,10 @@ export default function Document() {
           }}
         />
         
-        {/* Local Business / Venue Schema */}
+        {/* Business listing for search engines (shared with src/utils/seo.ts) */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": ["LocalBusiness", "EventVenue"],
-              "@id": "https://www.reelroom.ca/#business",
-              "name": "The Reel Room",
-              "description": "Private screening room and production studio rental in Mount Pleasant, Vancouver for premieres, DCP screenings, corporate productions, and reference playback.",
-              "image": "https://www.reelroom.ca/reel-room-logo.png",
-              "logo": "https://www.reelroom.ca/favicons/Logo%20Reel%20Room.png",
-              "url": "https://www.reelroom.ca",
-              "email": "info@reelroom.ca",
-              "priceRange": "$$$",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "Mount Pleasant",
-                "addressLocality": "Vancouver",
-                "addressRegion": "BC",
-                "addressCountry": "CA"
-              },
-              "geo": {
-                "@type": "GeoCoordinates",
-                "latitude": 49.2634,
-                "longitude": -123.1022
-              },
-              "areaServed": {
-                "@type": "City",
-                "name": "Vancouver",
-                "containedInPlace": {
-                  "@type": "AdministrativeArea",
-                  "name": "British Columbia"
-                }
-              },
-              "contactPoint": {
-                "@type": "ContactPoint",
-                "contactType": "customer service",
-                "email": "info@reelroom.ca",
-                "areaServed": "CA",
-                "availableLanguage": ["English"]
-              },
-              "openingHoursSpecification": {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": [
-                  "Monday",
-                  "Tuesday",
-                  "Wednesday",
-                  "Thursday",
-                  "Friday",
-                  "Saturday",
-                  "Sunday"
-                ],
-                "opens": "08:00",
-                "closes": "01:00"
-              },
-              "sameAs": [
-                "https://www.instagram.com/reelroom.yvr/",
-                "https://www.tiktok.com/@reelroom.yvr",
-                "https://www.facebook.com/reelroomvancouver/"
-              ],
-              "knowsAbout": [
-                "Private cinema rental",
-                "DCP screening",
-                "Film premiere venue",
-                "Production studio rental Vancouver"
-              ]
-            })
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
         />
 
         {/* Video loader script */}

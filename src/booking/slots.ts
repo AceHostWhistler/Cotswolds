@@ -140,11 +140,11 @@ export function quote(date: string, time: string, extrasIn: Partial<Extras>): Qu
   }
   const tier = minSpendTier(extras.minSpend);
   if (tier) {
-    const venueFee = rate.amount + extras.extraHours * ADDONS.extraHourRate;
+    const rentalFee = rate.amount + extras.extraHours * ADDONS.extraHourRate;
     lines.push({
       key: 'minSpendDiscount',
-      label: `Venue fee discount · ${tier.discountPercent}% (minimum bar spend)`,
-      amount: -round2((venueFee * tier.discountPercent) / 100),
+      label: `Studio rental discount · ${tier.discountPercent}% (minimum bar spend)`,
+      amount: -round2((rentalFee * tier.discountPercent) / 100),
     });
   }
   if (extras.dcp) {

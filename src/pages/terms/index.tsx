@@ -9,7 +9,7 @@ const TermsOfService = () => {
     <>
       <SEO
         title="Terms of Service"
-        description="Venue rental terms for The Reel Room Vancouver: booking, payment, food and beverage, A/V, venue rules, cancellation and insurance."
+        description="Studio rental terms for The Reel Room Vancouver: booking, payment, food and beverage, A/V, studio rules, cancellation and insurance."
         canonical={`${SITE_URL}/terms`}
       />
 
@@ -53,8 +53,8 @@ const TermsOfService = () => {
                   Rental Agreement
                 </h2>
                 <p>
-                  Every rental is a Venue Rental Agreement between THE REEL ROOM
-                  PRIVATE CINEMA INC. (the &quot;Venue Owner&quot;) and the renter
+                  Every rental is a Studio Rental Agreement between THE REEL ROOM
+                  PRIVATE CINEMA INC. (the &quot;Studio Owner&quot;) and the renter
                   (the &quot;Renter&quot;) for the premises at 120 W 8th Ave,
                   Vancouver, BC. The terms below apply to every booking, including
                   bookings made online.
@@ -66,42 +66,42 @@ const TermsOfService = () => {
                   </li>
                   <li>
                     <strong>Setup / early entry:</strong> 30-minute early access
-                    before the start time for event setup and decor.
+                    before the start time for setup.
                   </li>
                   <li>
                     <strong>Capacity limit:</strong> the theatre seats 40; maximum
-                    total venue capacity is limited to 75 guests.
+                    total studio capacity is limited to 75 people.
                   </li>
                 </ul>
               </section>
 
               <section className="mb-10">
                 <h2 className="text-2xl font-medium mb-4 text-gray-900">
-                  1. Venue Details &amp; Booking Security
+                  1. Studio Details &amp; Booking Security
                 </h2>
                 <ol className="list-[lower-alpha] pl-6 mb-6 space-y-3 text-gray-600">
                   <li>
-                    <strong>Full Venue Fee Required:</strong> The Venue Owner
-                    requires the full venue fee to be paid immediately in order to
+                    <strong>Full Rental Fee Required:</strong> The Studio Owner
+                    requires the full rental fee to be paid immediately in order to
                     secure the date and time. Food &amp; beverage payment will be
                     arranged at a later date under a separate agreement with our
                     catering partner.
                   </li>
                   <li>
-                    <strong>Rental Rates &amp; Coverage:</strong> The venue fee
+                    <strong>Rental Rates &amp; Coverage:</strong> The studio rental fee
                     quoted at booking (plus applicable taxes) covers the exclusive
                     use of the theatre, main bar/lounge area, secondary 3rd floor
                     lounge, dedicated equipment/projector operator fee, and
-                    standard post-event cleaning fee (valued at $250).
+                    standard post-rental cleaning fee (valued at $250).
                   </li>
                   <li>
-                    <strong>Overtime Charges:</strong> Delivery, setup, event
-                    execution, clean-up, and load-out must occur strictly within
+                    <strong>Overtime Charges:</strong> Delivery, setup, the
+                    rental itself, clean-up, and load-out must occur strictly within
                     the agreed timeframe. Additional hours beyond the end of the
                     booked rental period will be billed at $400/hour.
                   </li>
                   <li>
-                    <strong>Payment Processing Fees:</strong> The Venue Owner is
+                    <strong>Payment Processing Fees:</strong> The Studio Owner is
                     not responsible for any transaction, processing, credit card,
                     wire, or currency conversion fees incurred during payment
                     processing.
@@ -116,14 +116,14 @@ const TermsOfService = () => {
                 <ol className="list-[lower-alpha] pl-6 mb-6 space-y-3 text-gray-600">
                   <li>
                     <strong>In-House Catering Exclusive:</strong> No outside food
-                    or alcohol is permitted in the venue. All food and beverages
+                    or alcohol is permitted in the studio. All food and beverages
                     must be provided through our licensed catering partner
                     (coordinated with our Director of Food &amp; Beverage).
                   </li>
                   <li>
                     <strong>Staffing Requirements:</strong> For liability and guest
                     safety, a minimum of one (1) bartender and one (1) on-site
-                    venue manager is required for all events.
+                    studio manager is required for all bookings.
                   </li>
                 </ol>
                 <div className="border-l-4 border-gray-900 bg-gray-50 px-5 py-4 text-gray-700">
@@ -140,14 +140,14 @@ const TermsOfService = () => {
                 </h2>
                 <ol className="list-[lower-alpha] pl-6 mb-6 space-y-3 text-gray-600">
                   <li>
-                    The Venue Owner or designated team member will operate all
+                    The Studio Owner or designated team member will operate all
                     visual/audio machinery and projection systems during the
                     rental period.
                   </li>
                   <li>
                     <strong>Screen Testing Requirement:</strong> The Renter must
                     disclose what they intend to project onto the screen at least
-                    48 hours prior to the event (72 hours for Apple TV streaming
+                    48 hours prior to the booking (72 hours for Apple TV streaming
                     apps) to facilitate screen testing.
                   </li>
                   <li>
@@ -157,7 +157,7 @@ const TermsOfService = () => {
                   </li>
                   <li>
                     Any special Digital Cinema Package (DCP) conversions or paid
-                    live event/movie streaming platform fees will be charged as an
+                    live-stream or movie streaming platform fees will be charged as an
                     additional fee.
                   </li>
                 </ol>
@@ -165,11 +165,11 @@ const TermsOfService = () => {
 
               <section className="mb-10">
                 <h2 className="text-2xl font-medium mb-4 text-gray-900">
-                  4. Safety, Decor &amp; Venue Rules
+                  4. Safety, Set Dressing &amp; Studio Rules
                 </h2>
                 <ol className="list-[lower-alpha] pl-6 mb-6 space-y-3 text-gray-600">
                   <li>
-                    <strong>Decor Restrictions:</strong> Only non-residue sticky
+                    <strong>Set Dressing Restrictions:</strong> Only non-residue sticky
                     tack or masking tape is permitted on walls. Nails, staples, or
                     fasteners causing wall damage are prohibited; the Renter is
                     responsible for any repair costs.
@@ -182,14 +182,14 @@ const TermsOfService = () => {
                   <li>
                     <strong>Safety &amp; Security:</strong> The Renter is
                     responsible for taking reasonable steps regarding the safety
-                    and security of its attendees during the event. Security
+                    and security of its attendees during the booking. Security
                     cameras are operational on-site for property security.
                   </li>
                   <li>
                     <strong>Damage Responsibility:</strong> The Renter assumes
                     financial liability for loss, theft, property damage, or
                     required deep cleaning caused directly by the Renter, its
-                    employees, or its event guests, excluding reasonable wear and
+                    employees, or its guests, excluding reasonable wear and
                     tear. The Renter agrees to repair or replace any such damaged
                     items at its expense.
                   </li>
@@ -202,19 +202,19 @@ const TermsOfService = () => {
                 </h2>
                 <ol className="list-[lower-alpha] pl-6 mb-6 space-y-3 text-gray-600">
                   <li>
-                    <strong>Cancellation &amp; Rescheduling:</strong> Event dates
+                    <strong>Cancellation &amp; Rescheduling:</strong> Booking dates
                     are non-refundable but may be amended subject to mutual written
-                    agreement and venue availability.
+                    agreement and studio availability.
                   </li>
                   <li>
                     <strong>Liability &amp; Insurance:</strong> Except to the
                     extent caused by the negligence or willful misconduct of the
-                    Venue Owner, its staff, or defects in its equipment or
-                    premises, the Venue Owner is not responsible for general
+                    Studio Owner, its staff, or defects in its equipment or
+                    premises, the Studio Owner is not responsible for general
                     liability, injury, or loss of personal property related to
-                    events hosted at the venue. Venue Owner remains responsible for
+                    bookings at the studio. The Studio Owner remains responsible for
                     injury, loss, or damage caused by its own staff, equipment, or
-                    premises. Renters are encouraged to maintain independent event
+                    premises. Renters are encouraged to maintain independent
                     insurance.
                   </li>
                   <li>

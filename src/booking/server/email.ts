@@ -27,7 +27,7 @@ function invite(q: Quote, guest: Guest, orderId: string, organizer: string, atte
     `Guest: ${guest.name}${guest.company ? ` (${guest.company})` : ''}`,
     `Email: ${guest.email}`,
     `Phone: ${guest.phone}`,
-    `Event: ${guest.eventType}, ${guest.headcount} guests`,
+    `Booking type: ${guest.eventType}, ${guest.headcount} people`,
     `Rental: ${formatMoment(q.start)} – ${formatClock(q.end)}`,
     ...q.lines.map((l) => `${l.label}: ${l.note && !l.amount ? l.note : money(l.amount)}`),
     `GST: ${money(q.gst)}`,
@@ -70,7 +70,7 @@ function summaryHtml(q: Quote, guest: Guest) {
       <tr><td style="padding:4px 12px 4px 0">GST (5%)</td><td align="right">${money(q.gst)}</td></tr>
       <tr><td style="padding:8px 12px 4px 0"><strong>Total paid</strong></td><td align="right"><strong>${money(q.total)}</strong></td></tr>
     </table>
-    <p>Event: ${esc(guest.eventType)} · ${esc(guest.headcount)} guests</p>`;
+    <p>Booking type: ${esc(guest.eventType)} · ${esc(guest.headcount)} people</p>`;
 }
 
 export async function sendBookingEmails(q: Quote, extras: Extras, guest: Guest, orderId: string, receiptUrl?: string) {
@@ -106,7 +106,7 @@ export async function sendBookingEmails(q: Quote, extras: Extras, guest: Guest, 
         <p>Thanks for booking the Reel Room. Your time is reserved and payment has been received.</p>
         ${summaryHtml(q, guest)}
         ${receiptUrl ? `<p><a href="${esc(receiptUrl)}">View your Square receipt</a></p>` : ''}
-        <p>We'll be in touch to introduce you to our catering and bar team and help plan your event.
+        <p>We'll be in touch to introduce you to our catering and bar team and help plan your booking.
         Questions anytime: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
         <p>The Reel Room · Mount Pleasant, Vancouver</p>
         <p>Your rental agreement for this booking is below for your records.</p>

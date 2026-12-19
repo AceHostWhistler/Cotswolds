@@ -108,7 +108,7 @@ export async function createOrder(q: Quote, guest: Guest, extras: { setup: boole
         name: guest.name.slice(0, 255),
         email: guest.email.slice(0, 255),
         phone: guest.phone.slice(0, 255),
-        event: `${guest.eventType} · ${guest.headcount} guests`.slice(0, 255),
+        booking: `${guest.eventType} · ${guest.headcount} people`.slice(0, 255),
       },
       line_items: q.lines
         .filter((l) => l.amount > 0)

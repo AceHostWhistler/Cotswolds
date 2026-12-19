@@ -44,7 +44,7 @@ export default function Media() {
     setOpenFaqIndex(0);
   }, [activeFaqSection]);
   
-  // Curated gallery — studio and event photos interleaved (see galleryImages.ts)
+  // Curated gallery — studio and detail photos interleaved (see galleryImages.ts)
   
   // Calculate current images to display
   const indexOfLastImage = currentPage * imagesPerPage;
@@ -141,7 +141,7 @@ export default function Media() {
             <button 
               onClick={() => {
                 const iframe = document.createElement('iframe');
-                iframe.src = "https://player.vimeo.com/video/1027464900?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&autoplay=1";
+                iframe.src = "https://player.vimeo.com/video/1027464900?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&autoplay=1";
                 iframe.allow = "autoplay; fullscreen; picture-in-picture";
                 iframe.style.position = "absolute";
                 iframe.style.top = "0";
@@ -290,7 +290,7 @@ export default function Media() {
             </button>
           </div>
           <div className="video-info">
-            <h3 className="video-title">Production studio events: reference playback</h3>
+            <h3 className="video-title">Production studio use: reference playback</h3>
             <p className="video-description">
               Rent the screen room for client reviews and finishing playbacks—AV-first, with hospitality scoped to your rental block.
             </p>
@@ -304,7 +304,7 @@ export default function Media() {
     general: [
       {
         question: "What does \"private-use studio\" mean at The Reel Room?",
-        answer: "The Reel Room is offered as a private-use screening and production studio, not a public venue, nightclub, or open party space. Bookings are for professional and technical work—screenings, reviews, shoots, and corporate content playback—under a rental agreement, with access and run-of-show controlled by the production and facility staff."
+        answer: "The Reel Room is offered as a private-use screening and production studio and is not open to the public. Bookings are for professional and technical work—screenings, reviews, shoots, and corporate content playback—under a rental agreement, with access and run-of-show controlled by the production and facility staff."
       },
       {
         question: "Where is The Reel Room located?",

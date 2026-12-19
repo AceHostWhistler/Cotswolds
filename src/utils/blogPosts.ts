@@ -27,7 +27,7 @@ export const blogPosts: BlogPost[] = [
     description:
       'Rent a DCP-capable private screening room in Vancouver. The Reel Room in Mount Pleasant offers reference-grade projection, professional sound, and lounge hospitality for premieres, QC passes, and distributor-ready playback.',
     keywords:
-      'DCP screening Vancouver, DCP rental Vancouver, private cinema DCP, film premiere venue Vancouver, KDM screening room, Mount Pleasant screening rental, Reel Room DCP',
+      'DCP screening Vancouver, DCP rental Vancouver, private cinema DCP, film premiere screening room Vancouver, KDM screening room, Mount Pleasant screening rental, Reel Room DCP',
     publishedAt: '2026-07-31',
     readTimeMinutes: 6,
     heroImage: '/photos/originals/homepage/DSC03125-Enhanced-NR.jpg',
@@ -47,7 +47,7 @@ export const blogPosts: BlogPost[] = [
         type: 'image',
         src: '/photos/originals/homepage/DSC03125-Enhanced-NR.jpg',
         alt: 'Private screening room at The Reel Room Vancouver with cinema-scale projection',
-        caption: 'The screen room is purpose-built for critical viewing—not a repurposed event hall.',
+        caption: 'The screen room is purpose-built for critical viewing—not a repurposed hall.',
       },
       {
         type: 'heading',
@@ -75,7 +75,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: 'heading',
-        content: 'Why rent The Reel Room instead of a generic event space',
+        content: 'Why rent The Reel Room instead of a generic rental space',
       },
       {
         type: 'image',
@@ -86,12 +86,12 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'paragraph',
         content:
-          'Many Vancouver venues can hang a sheet and play a file. Few are set up for filmmakers who need reference-grade image and audio in a controlled environment. The Reel Room difference:',
+          'Many Vancouver spaces can hang a sheet and play a file. Few are set up for filmmakers who need reference-grade image and audio in a controlled environment. The Reel Room difference:',
       },
       {
         type: 'list',
         items: [
-          'Cinema-scale projection and sound tuned for critical viewing—not background playback at a party',
+          'Cinema-scale projection and sound tuned for critical viewing—not background playback on a bar TV',
           'Private facility buyout: your run-of-show, your guest list, your schedule',
           'Secondary lounge feed for overflow, hospitality, or separate review areas',
           'On-site coordination so technical prep and room turnover stay on track',
@@ -116,7 +116,7 @@ export const blogPosts: BlogPost[] = [
         type: 'image',
         src: '/photos/originals/homepage/DSC03060-Enhanced-NR.jpg',
         alt: 'Lounge and bar area at The Reel Room for premiere hospitality',
-        caption: 'The lounge supports hospitality and secondary viewing—scoped to your screening, not a preset party package.',
+        caption: 'The lounge supports hospitality and secondary viewing—scoped to your screening, not a preset package.',
       },
       {
         type: 'heading',
@@ -178,7 +178,7 @@ export const blogPosts: BlogPost[] = [
         items: [
           'Colour and contrast read differently at cinema scale—catch issues before delivery',
           'Surround and LFE playback reveals mix problems a stereo bus will hide',
-          'Controlled lighting and seating keep attention on the work, not the venue',
+          'Controlled lighting and seating keep attention on the work, not the room',
           'Private access means unfinished cuts stay unfinished in the room',
           'Lounge space supports notes sessions, select hospitality, or a secondary feed',
         ],

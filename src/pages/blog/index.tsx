@@ -27,7 +27,7 @@ export default function BlogIndex() {
         title="Blog"
         description="Insights on DCP screening, reference playback, and private cinema rental in Vancouver from The Reel Room—Mount Pleasant's production screening studio."
         canonical={`${SITE_URL}/blog`}
-        keywords="Reel Room blog, DCP screening Vancouver, private cinema rental, film premiere venue, reference playback Vancouver, Mount Pleasant studio"
+        keywords="Reel Room blog, DCP screening Vancouver, private cinema rental, film premiere screening room, reference playback Vancouver, Mount Pleasant studio"
         structuredData={buildWebPageSchema({
           name: 'Blog | The Reel Room Vancouver',
           description: 'Articles on DCP screening and private cinema rental in Vancouver.',

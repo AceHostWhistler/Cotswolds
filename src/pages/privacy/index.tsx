@@ -49,7 +49,7 @@ export default function Privacy() {
             </li>
             <li className="mb-2">
               <strong>Booking information:</strong> Preferred dates and times,
-              session duration, guest or crew count, event type, and payment
+              session duration, guest or crew count, booking type, and payment
               information
             </li>
             <li className="mb-2">
@@ -85,7 +85,7 @@ export default function Privacy() {
             </li>
             <li className="mb-2">
               <strong>Personalized service:</strong> To tailor our facility
-              recommendations and services to your event or production needs
+              recommendations and services to your screening or production needs
             </li>
             <li className="mb-2">
               <strong>Communication:</strong> To respond to your inquiries,
@@ -152,7 +152,7 @@ export default function Privacy() {
             <li className="mb-2">
               <strong>Production partners:</strong> In connection with providing
               you with additional services such as catering coordination,
-              technical support, or other event-related services
+              technical support, or other booking-related services
             </li>
           </ul>
           <p className="mb-4">

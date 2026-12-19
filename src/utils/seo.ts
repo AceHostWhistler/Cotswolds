@@ -31,7 +31,7 @@ export const BUSINESS = {
 
 export const localBusinessSchema = {
   '@context': 'https://schema.org',
-  '@type': ['LocalBusiness', 'EventVenue'],
+  '@type': 'LocalBusiness',
   '@id': `${SITE_URL}/#business`,
   name: BUSINESS.name,
   description: BUSINESS.description,
@@ -85,7 +85,7 @@ export const localBusinessSchema = {
   knowsAbout: [
     'Private cinema rental',
     'DCP screening',
-    'Film premiere venue',
+    'Film premiere screenings',
     'Production studio rental',
     'Corporate video playback',
     'Reference screening Vancouver',

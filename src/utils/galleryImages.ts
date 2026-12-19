@@ -8,41 +8,35 @@ const studio = (filename: string): GalleryImage => ({
   alt: `The Reel Room studio — ${filename.replace(/^DSC|\.jpg$/g, '').replace(/-/g, ' ')}`,
 });
 
-const elle = (filename: string): GalleryImage => ({
-  src: `/photos/gallery/elle-wedding/${filename}`,
-  alt: 'Private event at The Reel Room — Elle Wedding',
+const detail = (filename: string): GalleryImage => ({
+  src: `/photos/gallery/studio-details/${filename}`,
+  alt: 'Food, drink and styling details at The Reel Room studio',
 });
 
-/** Curated gallery — studio and event photos interleaved for visual variety */
+/** Curated gallery — studio and detail photos interleaved for visual variety */
 export const galleryImages: GalleryImage[] = [
   studio('DSC03125-Enhanced-NR.jpg'),
-  elle('2elleweddingsreelroomjohnbello-026.jpg'),
+  detail('reel-room-detail-026.jpg'),
   studio('DSC03081-Enhanced-NR.jpg'),
-  elle('1elleweddingsreelroomjohnbello-033.jpg'),
   studio('DSC03217-Enhanced-NR.jpg'),
-  elle('2elleweddingsreelroomjohnbello-029.jpg'),
+  detail('reel-room-detail-029.jpg'),
   studio('DSC03060-Enhanced-NR.jpg'),
-  elle('1elleweddingsreelroomjohnbello-028.jpg'),
   studio('DSC03101-Enhanced-NR.jpg'),
-  elle('2elleweddingsreelroomjohnbello-016.jpg'),
+  detail('reel-room-detail-016.jpg'),
   studio('DSC03222-Enhanced-NR.jpg'),
-  elle('1elleweddingsreelroomjohnbello-024.jpg'),
   studio('DSC03106-Enhanced-NR.jpg'),
-  elle('2elleweddingsreelroomjohnbello-010.jpg'),
+  detail('reel-room-detail-010.jpg'),
   studio('DSC03070-Enhanced-NR.jpg'),
-  elle('1elleweddingsreelroomjohnbello-021.jpg'),
   studio('DSC03138-Enhanced-NR.jpg'),
-  elle('2elleweddingsreelroomjohnbello-008.jpg'),
+  detail('reel-room-detail-008.jpg'),
   studio('DSC03223-Enhanced-NR.jpg'),
-  elle('1elleweddingsreelroomjohnbello-013.jpg'),
+  detail('reel-room-detail-013.jpg'),
   studio('DSC03078-Enhanced-NR.jpg'),
-  elle('2elleweddingsreelroomjohnbello-002.jpg'),
   studio('DSC03166-Enhanced-NR.jpg'),
-  elle('2elleweddingsreelroomjohnbello-001.jpg'),
   studio('DSC03110-Enhanced-NR.jpg'),
-  elle('2elleweddingsreelroomjohnbello-007.jpg'),
+  detail('reel-room-detail-007.jpg'),
   studio('DSC03192-Enhanced-NR-Edit.jpg'),
-  elle('2elleweddingsreelroomjohnbello-006.jpg'),
+  detail('reel-room-detail-006.jpg'),
   studio('DSC03092-Enhanced-NR.jpg'),
   studio('DSC03159-Enhanced-NR.jpg'),
   studio('DSC03061-Enhanced-NR.jpg'),
