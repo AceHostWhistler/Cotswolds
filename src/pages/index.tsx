@@ -181,7 +181,7 @@ export default function Home() {
               </div>
               
               {/* Content Overlay - Improved spacing */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-4 sm:px-10 z-20">
+              <div className="hero-scrim absolute inset-0 flex flex-col items-center justify-center text-white text-center px-4 sm:px-10 z-20">
                 {/* Logo */}
                 <div className="mb-4 sm:mb-6">
                   <div className="border border-brand-gold p-3 sm:p-6 inline-block bg-black">
@@ -195,18 +195,14 @@ export default function Home() {
                   </div>
                 </div>
                 
-                <p className="heading-font text-xs sm:text-sm tracking-widest uppercase mb-4 sm:mb-16 font-extralight">
-                  LOCATED IN MOUNT PLEASANT, BC
+                <p className="hero-eyebrow heading-font text-[11px] sm:text-sm tracking-[0.35em] uppercase mb-5 sm:mb-10 font-light">
+                  Located in Mount Pleasant, BC
                 </p>
-                
-                <h1 className="heading-font text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extralight tracking-widest mb-1 sm:mb-2 uppercase">
-                  PRIVATE SCREENING ROOM &amp;
-                </h1>
-                <h1 className="heading-font text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extralight tracking-widest mb-1 sm:mb-2 uppercase leading-tight">
-                  PRODUCTION STUDIO RENTAL
-                </h1>
-                <h1 className="heading-font text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extralight tracking-widest mb-4 sm:mb-12 uppercase">
-                  VANCOUVER
+
+                <h1 className="hero-title heading-font font-extralight uppercase mb-4 sm:mb-12">
+                  <span className="block text-2xl sm:text-3xl md:text-4xl lg:text-[2.75rem] 2xl:text-6xl tracking-[0.12em]">Private Screening Room &amp;</span>
+                  <span className="block text-base sm:text-2xl md:text-[1.6rem] lg:text-3xl 2xl:text-4xl tracking-[0.2em] mt-2 sm:mt-3 text-brand-cream">Production Studio Rental</span>
+                  <span className="block text-2xl sm:text-3xl md:text-4xl lg:text-[2.75rem] 2xl:text-6xl tracking-[0.3em] mt-2 sm:mt-3">Vancouver</span>
                 </h1>
               </div>
             </div>
@@ -241,7 +237,7 @@ export default function Home() {
                 </Link>
                 <Link href="/book-now" className="quick-action-card">
                   <span className="quick-action-card__label">Book Now</span>
-                  <span className="quick-action-card__hint">Request dates or a tour</span>
+                  <span className="quick-action-card__hint">Live availability &amp; instant booking</span>
                 </Link>
               </div>
             </div>
@@ -720,7 +716,7 @@ export default function Home() {
                     layout="gallery"
                   />
                 </div>
-                <h3 className="text-xl font-medium heading-font text-center">Film & Screenings</h3>
+                <h3 className="text-lg font-light uppercase tracking-[0.12em] heading-font text-center">Film & Screenings</h3>
                 <p className="text-gray-600 text-center mt-2">Premieres &amp; review screenings</p>
               </div>
               
@@ -735,7 +731,7 @@ export default function Home() {
                     layout="gallery"
                   />
                 </div>
-                <h3 className="text-xl font-medium heading-font text-center">Rental flexibility</h3>
+                <h3 className="text-lg font-light uppercase tracking-[0.12em] heading-font text-center">Rental flexibility</h3>
                 <p className="text-gray-600 text-center mt-2">Customization for your needs</p>
               </div>
               
@@ -750,7 +746,7 @@ export default function Home() {
                     layout="gallery"
                   />
                 </div>
-                <h3 className="text-xl font-medium heading-font text-center">Upscale Screen Room Experience</h3>
+                <h3 className="text-lg font-light uppercase tracking-[0.12em] heading-font text-center">Upscale Screen Room Experience</h3>
                 <p className="text-gray-600 text-center mt-2">Premium comfort and quality</p>
               </div>
               
@@ -765,7 +761,7 @@ export default function Home() {
                     layout="gallery"
                   />
                 </div>
-                <h3 className="text-xl font-medium heading-font text-center">Lounge (production use)</h3>
+                <h3 className="text-lg font-light uppercase tracking-[0.12em] heading-font text-center">Lounge (production use)</h3>
                 <p className="text-gray-600 text-center mt-2">Notes, review sessions, scheduled breaks</p>
               </div>
               
@@ -780,7 +776,7 @@ export default function Home() {
                     layout="gallery"
                   />
                 </div>
-                <h3 className="text-xl font-medium heading-font text-center">On-site coordination</h3>
+                <h3 className="text-lg font-light uppercase tracking-[0.12em] heading-font text-center">On-site coordination</h3>
                 <p className="text-gray-600 text-center mt-2">Staffing aligned with your run-of-show</p>
               </div>
               
@@ -795,7 +791,7 @@ export default function Home() {
                     layout="gallery"
                   />
                 </div>
-                <h3 className="text-xl font-medium heading-font text-center">Audio Visual Equipment</h3>
+                <h3 className="text-lg font-light uppercase tracking-[0.12em] heading-font text-center">Audio Visual Equipment</h3>
                 <p className="text-gray-600 text-center mt-2">State-of-the-art technology</p>
               </div>
             </div>
@@ -842,21 +838,21 @@ export default function Home() {
             <span className="cta-spotlight__eyebrow">Roll credits on the search</span>
             <h2 className="text-3xl font-light section-heading mb-4">Ready to book your production or studio rental?</h2>
             <p className="text-xl mb-2 max-w-2xl mx-auto section-tagline section-tagline--light">
-              Hold dates, technical specs, and a quote tailored to your shoot or screening.
+              See live availability, add extras, and lock in your 4-hour block online.
             </p>
             <div className="fun-divider" aria-hidden="true"><span className="fun-divider__gem" /></div>
             <div className="mt-8">
               {!isIOS ? (
                 <BookNowLink 
-                  text="Request a Booking"
-                  className="inline-block px-8 py-4 bg-brand-gold text-black rounded-md text-lg font-medium hover:bg-brand-cream transition-colors"
+                  text="Book Your Date"
+                  className="rr-cta-btn"
                 />
               ) : (
                 <Link 
                   href="/book-now" 
-                  className="inline-block px-8 py-4 bg-brand-gold text-black rounded-md text-lg font-medium hover:bg-brand-cream transition-colors"
+                  className="rr-cta-btn"
                 >
-                  Request a Booking
+                  Book Your Date
                 </Link>
               )}
             </div>

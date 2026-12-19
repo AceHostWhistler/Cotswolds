@@ -170,14 +170,14 @@ export default function Experiences() {
               {!isIOS ? (
                 <BookNowLink 
                   text="Check availability & book"
-                  className="inline-block bg-black text-white px-8 py-4 rounded-md text-lg transition-colors hover:bg-gray-800"
+                  className="rr-cta-btn rr-cta-btn--dark"
                 />
               ) : (
                 <Link
                   href="/book-now"
-                  className="inline-block bg-black text-white px-8 py-4 rounded-md text-lg transition-colors hover:bg-gray-800"
+                  className="rr-cta-btn rr-cta-btn--dark"
                 >
-                  Request a Booking
+                  Book Your Date
                 </Link>
               )}
             </div>
@@ -396,15 +396,15 @@ export default function Experiences() {
             <div className="flex justify-center gap-4 flex-wrap">
               {!isIOS ? (
                 <BookNowLink 
-                  text="Request a Booking"
-                  className="inline-block bg-brand-gold text-black px-6 py-3 rounded-md transition-colors hover:bg-brand-cream"
+                  text="Book Your Date"
+                  className="rr-cta-btn"
                 />
               ) : (
                 <Link
                   href="/book-now"
-                  className="inline-block bg-brand-gold text-black px-6 py-3 rounded-md transition-colors hover:bg-brand-cream"
+                  className="rr-cta-btn"
                 >
-                  Request a Booking
+                  Book Your Date
                 </Link>
               )}
               <Link
@@ -426,15 +426,15 @@ export default function Experiences() {
             </p>
             {!isIOS ? (
               <BookNowLink 
-                text="Request a Booking"
-                className="inline-block px-8 py-4 bg-brand-gold text-black rounded-md text-lg font-medium hover:bg-brand-cream transition-colors"
+                text="Book Your Date"
+                className="rr-cta-btn"
               />
             ) : (
               <Link 
                 href="/book-now" 
-                className="inline-block px-8 py-4 bg-brand-gold text-black rounded-md text-lg font-medium hover:bg-brand-cream transition-colors"
+                className="rr-cta-btn"
               >
-                Request a Booking
+                Book Your Date
               </Link>
             )}
           </div>

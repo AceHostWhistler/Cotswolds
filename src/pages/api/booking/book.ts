@@ -49,7 +49,7 @@ const Body = z.object({
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-  if (!squareConfigured()) return res.status(503).json({ error: 'Online payments are not set up yet. Please email info@reelroom.ca to book.' });
+  if (!squareConfigured() || !outlookConfigured()) return res.status(503).json({ error: 'Online payments are not set up yet. Please email info@reelroom.ca to book.' });
 
   const parsed = Body.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: 'Please check your details and try again.' });

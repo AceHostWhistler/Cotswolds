@@ -6,7 +6,7 @@ import { Extras, Interval, NO_EXTRAS, money, quote, slotState, startTimes, dayTy
 import { addDays, formatClock, formatDateLong, formatMoment, formatTimeLabel, weekdayOf } from '@/booking/time';
 import { squareKeysPresent, useSquareCard } from './useSquareCard';
 
-type Availability = { from: string; to: string; range: { first: string; last: string }; busy: Interval[]; paymentsReady: boolean };
+type Availability = { from: string; to: string; range: { first: string; last: string }; busy: Interval[]; paymentsReady: boolean; calendarReady?: boolean };
 type Guest = { name: string; email: string; phone: string; company: string; eventType: string; headcount: string; notes: string };
 type Done = { orderId: string; receiptUrl?: string; start: string; end: string; total: number };
 
@@ -184,6 +184,21 @@ export default function BookingWidget() {
             View receipt
           </a>
         )}
+      </div>
+    );
+  }
+
+  if (avail && avail.calendarReady === false) {
+    return (
+      <div className="rr-book rr-book--done">
+        <CalendarCheck className="mx-auto mb-4 text-brand-gold" size={44} strokeWidth={1.25} />
+        <h3 className="text-3xl page-heading text-white mb-3">Online booking opens soon</h3>
+        <p className="text-white/70 max-w-lg mx-auto mb-6">
+          In the meantime, email us your preferred date and time and we&apos;ll confirm availability and send payment details.
+        </p>
+        <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Booking request')}`} className="rr-btn rr-btn--primary">
+          Email {CONTACT_EMAIL}
+        </a>
       </div>
     );
   }
